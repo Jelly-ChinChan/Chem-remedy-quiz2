@@ -175,6 +175,55 @@ main{max-width:none;margin:0}
 @media(max-width:360px){#timerDialog{padding:17px}}
 @media(max-width:350px){#quizPanel .quizNavigation{grid-template-columns:minmax(0,1fr) minmax(78px,1fr) minmax(0,1fr)}#quizPanel .quizNavigation .btn{font-size:14px;padding:6px 2px}}
 @media print{#timerDialog{display:none!important}}
+
+/* Independent ability-based practice, in the established teacher chart style. */
+.rolegrid #studentRole{grid-column:1;grid-row:1}
+.rolegrid #teacherRole{grid-column:2;grid-row:1}
+.rolegrid #practiceRole{grid-column:1;grid-row:2}
+#practiceApp{max-width:940px;margin:auto}
+.practiceSetup{margin-top:12px;padding-bottom:10px;border-bottom:1px solid var(--line,#dbe6e8)}
+.practiceFields input:disabled{opacity:.8;background:#f4f7f8}
+@media(max-width:550px){.practiceFields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.practiceFields label:last-child{grid-column:1/-1}.practiceFields input{min-width:0;width:100%}}
+
+.practiceTop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.practiceTimer{font-size:22px;font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums}
+.practiceLegend{display:flex;flex-wrap:wrap;gap:9px;font-size:13px;color:var(--muted);margin:10px 0}
+.practiceLegend span{display:inline-flex;align-items:center;gap:4px}
+.practiceLegend i{height:9px;width:18px;border-radius:4px;display:inline-block}
+.practiceRow{border-bottom:1px solid #edf1f2;padding:11px 0;scroll-margin-top:10px}
+.practiceRow:last-child{border-bottom:0}
+.practiceRowHead{display:grid;grid-template-columns:minmax(124px,1.25fr) minmax(68px,1fr) minmax(85px,.67fr);align-items:center;gap:10px}
+.practiceLabel{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.practiceLabel small{font-size:12px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.practiceQ{border:0;border-radius:9px;background:#0b8c80;color:white;font-weight:800;font-size:16px;min-height:44px;padding:7px 10px;white-space:nowrap}
+.practiceQ[aria-expanded=true]{outline:2px solid #153950;outline-offset:2px}
+.practiceQ.practiceCorrect{background:#25d36c;color:#103d24}
+.practiceQ.practiceWrong{background:#902e3c;color:white}
+.practiceDifficulty{min-width:0;display:grid;gap:4px}
+.practiceDifficulty small{font-size:12px;color:var(--muted)}
+.practiceRate{font-size:13px;font-weight:750;text-align:right;overflow-wrap:anywhere}
+.practiceBody{background:#fbfdfc;border:1px solid #b8ddd2;border-radius:12px;padding:16px;margin-top:10px;min-width:0}
+.practiceBody .stem{overflow-wrap:anywhere}
+.practiceBody .option{overflow-wrap:anywhere}
+.practiceDetailNav{display:flex;justify-content:space-between;gap:8px;padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}
+.practiceConfirm{width:100%;margin-top:8px}
+.practiceFeedback{padding:10px 12px;font-weight:800;border-radius:9px;margin-bottom:10px}
+.practiceFeedbackGood{background:#dcfbe6;color:#126533}
+.practiceFeedbackBad{background:#f7e3e6;color:#902e3c}
+.practiceFooter{position:sticky;bottom:0;z-index:10;background:#fff;border:1px solid var(--line);box-shadow:0 -3px 20px #15395013;border-radius:12px;padding:10px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.practiceFooter .btn{flex:1;max-width:260px}
+#practiceResult{scroll-margin-top:8px}
+@media(max-width:550px){
+ .practiceRowHead{grid-template-columns:minmax(100px,1.17fr) minmax(56px,.8fr) minmax(76px,.7fr);gap:7px}
+ .practiceQ{font-size:15px;padding:6px 8px}
+ .practiceRate{font-size:12px}
+ .practiceBody{padding:12px}
+ #practiceApp .card{padding:13px}
+ .practiceLegend{gap:7px}
+ .practiceFooter{padding:8px}
+}
+@media print{.practiceFooter{display:none}}
+
 </style>
 </head>
 
@@ -193,6 +242,7 @@ main{max-width:none;margin:0}
 <strong>我是學生</strong>
 <span id="studentRoleText"></span>
 </button>
+<button class="role" id="practiceRole"><span class="emoji">📝</span><strong>我是學生</strong><span>能力選題作答模式</span></button>
 <button class="role" id="teacherRole">
 <span class="emoji">📊</span>
 <strong>我是教師</strong>
@@ -204,6 +254,30 @@ main{max-width:none;margin:0}
 <div class="modebar hidden" id="modebar">
 <button class="btn" id="back">← 返回身分選擇</button>
 <strong id="modeLabel"></strong>
+</div>
+
+
+<div id="practiceApp" class="hidden">
+<div id="practiceContent">
+<section class="card">
+<div class="practiceTop"><div><h2 style="margin:0">能力選題作答模式</h2><small id="practiceIdentity" class="small">填寫資料後直接點選題目</small></div><div><small class="small">作答時間</small><div id="practiceClock" class="practiceTimer" role="timer">00:00</div></div></div>
+<div id="practiceSetup" class="practiceSetup">
+<div class="studentFields practiceFields">
+<label class="field">班級<input type="text" id="practiceClass" maxlength="20" placeholder="例如 301"></label>
+<label class="field">座號<input type="text" id="practiceSeat" maxlength="8" inputmode="numeric" placeholder="例如 08"></label>
+<label class="field">學生姓名<input type="text" id="practiceName" maxlength="40" placeholder="請輸入姓名"></label>
+</div>
+<p id="practiceSetupError" class="wrong hidden" role="alert"></p>
+<p class="small" style="margin:8px 0 0">自由選題，首次點選任一題開始計時，無時間限制；未選題不計入分數。</p>
+</div>
+<div style="margin-top:10px"><strong>已作答</strong> <span id="practiceProgress">0 / 20</span></div><div class="progress"><div id="practiceFill"></div></div>
+<div class="practiceLegend" aria-label="預估難度"><strong>預估難度</strong><span><i style="background:#32b76d"></i>基礎</span><span><i style="background:#e7b62d"></i>中等</span><span><i style="background:#d84b4b"></i>進階</span><span><i style="background:#8b52c8"></i>挑戰</span></div>
+<div class="practiceTop"><p class="small" id="practiceStatsStatus" role="status" style="margin:0;flex:1"></p><button type="button" id="practiceRefresh" class="btn">更新答對率</button></div>
+</section>
+<section id="practiceResult" class="card hidden"><h2>練習結果</h2><p id="practiceResultSummary"></p><div id="practiceSaveStatus" class="notice" role="status"></div><div class="actions"><button id="practiceRetry" class="btn primary">重送作答紀錄</button><button id="practiceRestart" class="btn">重新練習</button></div></section>
+<section class="card" aria-label="能力選題清單"><div id="practiceList"></div></section>
+<div class="practiceFooter" id="practiceFooter"><button type="button" class="btn primary" id="practiceSubmit">交卷並記錄時間</button></div>
+</div>
 </div>
 
 <section class="card hidden" id="loginPanel">
@@ -288,6 +362,7 @@ main{max-width:none;margin:0}
 <h2>教師錯題分析後台</h2>
 <button class="btn" id="logout">登出</button>
 </div>
+<label class="field" style="margin:10px 0">測驗模式<select id="teacherQuizMode"><option value="formal">正式測驗</option><option value="practice">能力選題作答模式</option></select></label>
 <div class="notice" id="teacherStatus"></div>
 </section>
 
@@ -1170,7 +1245,7 @@ wrong===2?1:0;
 
 }
 
-function grade(answers){
+function grade(answers,practiceMode=false){
 
 const details=QUESTIONS.map(q=>{
 const chosen=selected(answers,q);
@@ -1182,17 +1257,20 @@ raw:points(q,chosen)
 };
 });
 
-const raw=details.reduce((s,d)=>s+d.raw,0);
-const full=details.filter(d=>d.raw===5).length;
-const partial=details.filter(d=>d.raw>0&&d.raw<5).length;
+const scored=practiceMode?details.filter(d=>d.chosen.length):details;
+const attempted=details.filter(d=>d.chosen.length).length;
+const raw=scored.reduce((s,d)=>s+d.raw,0);
+const full=scored.filter(d=>d.raw===5).length;
+const partial=scored.filter(d=>d.raw>0&&d.raw<5).length;
 
 return {
 details,
 raw,
-score:pct(raw),
+score:practiceMode?(attempted?pct(raw,attempted*5):0):pct(raw),
+attempted,practice:practiceMode,
 full,
 partial,
-zero:N-full-partial
+zero:scored.length-full-partial
 };
 
 }
@@ -1209,6 +1287,7 @@ const errors=[];
 
 for(const d of g.details){
 
+if(g.practice&&!d.chosen.length)continue;
 const q=d.q;
 
 for(const [o,k] of [
@@ -1281,7 +1360,7 @@ const comment=
 (weak.length?
 '優先補強：'+weak.map(([k])=>k).join('、')+'。':
 '各領域均達80%，可挑戰進階題。')+
-' 此為本次作答診斷，不代表固定能力。';
+(g.practice?' 僅分析已選題。':'')+' 此為本次作答診斷，不代表固定能力。';
 
 return {
 skills,
@@ -1380,11 +1459,13 @@ function mode(m){
 show('roles',m==='roles');
 show('modebar',m!=='roles');
 show('studentApp',m==='student');
+show('practiceApp',m==='practice');
 show('loginPanel',m==='login');
 show('teacherApp',m==='teacher');
 
 setText('modeLabel',
 m==='student'?'學生測驗':
+m==='practice'?'能力選題作答模式':
 m==='teacher'?'教師分析':
 '教師登入'
 );
@@ -1560,7 +1641,7 @@ esc(v)+'</strong>'+esc(k)+'</div>'
 // 題目解析及學生錯選顏色
 // ==================================================
 
-function detailHTML(q,chosen=null,people=[]){
+function detailHTML(q,chosen=null,people=[],includeSolution=true){
 
 const known=chosen!==null;
 const v=known?points(q,chosen):null;
@@ -1625,7 +1706,7 @@ s+='</div>';
 
 });
 
-s+='<p class="correct">正確答案：'+
+if(includeSolution)s+='<p class="correct">正確答案：'+
 q.answer.split('').join('、')+
 '</p><div class="explain">解析：'+
 esc(q.explain)+'</div>';
@@ -1737,7 +1818,7 @@ await sleep(i===0?1100:1300);
 
 try{
 
-const r=await api('status',{id:state.id},1);
+const r=await api('status',{id:state.id,quizMode:'formal'},1);
 
 if(r.ok&&r.recorded){
 scoreRecorded=true;
@@ -1781,7 +1862,7 @@ function finalizeSubmission(reason,now=Date.now()){
  const elapsed=elapsedSeconds(now);
  const a=Object.fromEntries(QUESTIONS.map(q=>[q.id,selected(state.answers,q)]));
  state.snapshot={
-  action:'submit',quiz:CONFIG.QUIZ_SHEET,id:state.id,...p,
+  action:'submit',quiz:CONFIG.QUIZ_SHEET,quizMode:'formal',id:state.id,...p,
   answers:a,clientScore:grade(a).score,
   elapsedSeconds:elapsed,timerMode:state.timer.mode,submitReason:reason
  };
@@ -1865,7 +1946,7 @@ return people.flatMap(p=>
 
 p.g.details.filter(d=>
 
-d.raw<5&&
+(!p.g.practice||d.chosen.length)&&d.raw<5&&
 (!qFilter||String(d.q.id)===qFilter)&&
 (!scoreFilter||
 (scoreFilter==='zero'?d.raw===0:d.raw>0))
@@ -2142,6 +2223,7 @@ show('scopeClassWrap',$('scope').value!=='all');
 show('scopeStudentWrap',$('scope').value==='student');
 
 const people=scopePeople();
+const practiceMode=teacherIsPractice();
 const single=$('scope').value==='student';
 
 activeDetail=null;
@@ -2149,7 +2231,7 @@ activeDetail=null;
 setText('chartSummary',
 
 '統計 '+people.length+
-' 位學生的最新答卷｜每題原始點數5分才算完全答對｜點題號展開'
+' 位學生的最新答卷｜每題原始點數5分才算完全答對｜點題號展開'+(practiceMode?'｜只統計已答題':'')
 
 );
 
@@ -2164,11 +2246,9 @@ return;
 
 QUESTIONS.forEach((q,i)=>{
 
-const n=people.filter(
-p=>p.g.details[i].raw===5
-).length;
-
-const r=n/people.length*100;
+const participants=practiceMode?people.filter(p=>p.g.details[i].chosen.length):people;
+const n=participants.filter(p=>p.g.details[i].raw===5).length;
+const r=participants.length?n/participants.length*100:0;
 
 const row=document.createElement('div');
 
@@ -2184,7 +2264,7 @@ row.innerHTML=
 '<div style="width:'+r+'%"></div></div>'+
 
 '<div class="chartValue">'+
-(single?(n?'答對':'未全對'):Math.round(r)+'%')+
+(!participants.length?'尚未有人作答':single?(n?'答對':'未全對'):Math.round(r)+'%')+
 '</div>';
 
 const button=row.querySelector('button');
@@ -2217,9 +2297,9 @@ d.innerHTML=
 
 detailHTML(
 q,
-single&&people.length===1?
-selected(people[0].answers,q):null,
-people
+single&&participants.length===1?
+selected(participants[0].answers,q):null,
+participants
 );
 
 d.querySelector('button').onclick=closeDetail;
@@ -2325,7 +2405,7 @@ p=>filterPerson(p,f)&&
 
 p.g.details.some(d=>
 
-String(d.q.id)===f.qid&&d.raw<5&&
+String(d.q.id)===f.qid&&(!p.g.practice||d.chosen.length)&&d.raw<5&&
 
 (!f.score||
 
@@ -2381,7 +2461,7 @@ qs.map(q=>{
 
 const d=people.map(
 p=>p.g.details[q.id-1]
-);
+).filter(x=>!teacherIsPractice()||x.chosen.length);
 
 const bad=d.filter(x=>x.raw<5).length;
 
@@ -2458,7 +2538,7 @@ table([
 '姓名',
 
 '總分',
-
+...(teacherIsPractice()?['已作答題數']:[]),
 '完全正確',
 
 '部分給分',
@@ -2481,7 +2561,7 @@ p.seat,
 p.name,
 
 p.g.score+'/100',
-
+...(teacherIsPractice()?[p.g.attempted]:[]),
 p.g.full,
 
 p.g.partial,
@@ -2490,7 +2570,7 @@ timerModeText(p),
 submitReasonText(p),
 
 p.g.details.filter(
-d=>d.raw<5
+d=>(!p.g.practice||d.chosen.length)&&d.raw<5
 ).map(d=>d.q.id).join('、')||'無'
 
 ])
@@ -2543,28 +2623,33 @@ detailHTML(d.q,d.chosen)+
 
 }
 
+function teacherIsPractice(){return $('teacherQuizMode').value==='practice';}
+function teacherSheet(){return CONFIG.QUIZ_SHEET;}
+function teacherExportPrefix(){return teacherSheet()+(teacherIsPractice()?"_能力選題":"_正式測驗");}
 async function refresh(){
 
 if(!token)return;
 
 const current=token;
 const epoch=++refreshEpoch;
-
+const selectedSheet=teacherSheet(),practiceMode=teacherIsPractice();
+show('teacherContent',false);
 show('teacherStatus',true);
 
-setText('teacherStatus','正在讀取指定分頁的答卷……');
+setText('teacherStatus','正在依作答模式讀取答卷……');
 
 try{
 
-const r=await api('teacherData',{token:current});
+const r=await api('teacherData',{token:current,quiz:selectedSheet,quizMode:practiceMode?'practice':'formal'});
 
 if(epoch!==refreshEpoch||token!==current)return;
 
 if(!r.ok)throw Error(r.error||'讀取失敗');
 
-attempts=(r.attempts||[]).map(p=>({
+if(r.quizMode!==(practiceMode?'practice':'formal'))throw Error('請先更新共用 Apps Script，才能依作答模式讀取。');
+attempts=(r.attempts||[]).filter(p=>p.quizMode===r.quizMode).map(p=>({
 ...p,
-g:grade(p.answers)
+g:grade(p.answers,practiceMode)
 }));
 
 const m=new Map();
@@ -2759,6 +2844,7 @@ i=>$(i).oninput=saveLocal
 );
 
 $('refresh').onclick=refresh;
+$('teacherQuizMode').onchange=()=>{attempts=[];latest=[];refresh();};
 
 $('scope').onchange=drawChart;
 
@@ -2788,7 +2874,7 @@ f.qid,
 f.score
 ),
 
-CONFIG.QUIZ_SHEET+'_教師錯題.csv'
+teacherExportPrefix()+'_教師錯題.csv'
 
 );
 
@@ -2824,11 +2910,11 @@ d.errors.map(e=>
 
 })
 
-],CONFIG.QUIZ_SHEET+'_診斷.csv');
+],teacherExportPrefix()+'_診斷.csv');
 
 $('exportScores').onclick=()=>csv([
 
-['時間','班級','座號','姓名','百分制','完全正確','部分給分','作答秒數','作答時間','計時模式','交卷方式'],
+['時間','班級','座號','姓名','百分制',...(teacherIsPractice()?['已作答題數']:[]),'完全正確','部分給分','作答秒數','作答時間','計時模式','交卷方式'],
 
 ...attempts.filter(
 p=>filterPerson(p,filters())
@@ -2839,6 +2925,7 @@ p.className,
 p.seat,
 p.name,
 p.g.score,
+...(teacherIsPractice()?[p.g.attempted]:[]),
 p.g.full,
 
 p.g.partial,
@@ -2849,7 +2936,7 @@ submitReasonText(p)
 
 ])
 
-],CONFIG.QUIZ_SHEET+'_成績.csv');
+],teacherExportPrefix()+'_成績.csv');
 
 document.addEventListener('keydown',e=>{
 
@@ -2870,6 +2957,205 @@ closeDetail();
 // ==================================================
 // 啟動系統
 // ==================================================
+// Ability selection mode: independent progress, timer and submitted attempts.
+const PRACTICE_SHEET=CONFIG.QUIZ_SHEET;
+const PRACTICE_KEY=SKEY+'_practice';
+const PRACTICE_META=[
+ [4,'熔化、升溫與汽化熱'],[2,'倍比定律與化學式'],[1,'原子能階與放光'],[1,'金屬鍵、合金性質'],
+ [3,'百分組成與分子式'],[3,'反應係數與質量換算'],[4,'ppm 與稀釋配製'],[2,'過飽和溶液與結晶熱'],
+ [3,'酸鹼中和與莫耳數'],[2,'氧化還原與電子轉移'],[2,'蒸餾裝置與操作'],[1,'離子與等電子粒子'],
+ [3,'官能基、氫鍵與性質'],[2,'指示劑與 pH 範圍'],[2,'臭氧層與冷媒'],[3,'理想氣體與粒子數'],
+ [3,'胺基酸、肽鍵與變性'],[3,'密度與浮沉分離'],[3,'矽晶體、價電子與導電性'],[4,'酸性氧化物與吸收劑比較']
+];
+const PRACTICE_LEVELS=['基礎','中等','進階','挑戰'];
+const PRACTICE_COLORS=['#32b76d','#e7b62d','#d84b4b','#8b52c8'];
+function newPractice(){return {id:id(),identity:null,startedAt:null,answers:{},drafts:{},open:null,snapshot:null,confirmed:false};}
+let practice=newPractice(),practiceLoaded=false,practiceInterval=null,practiceUploading=false,practiceStats=null,practiceStatsEpoch=0,practiceStatsState='loading';
+function savePractice(){try{localStorage.setItem(PRACTICE_KEY,JSON.stringify(practice));}catch(e){}}
+function restorePractice(){
+ if(practiceLoaded)return;practiceLoaded=true;
+ try{const x=JSON.parse(localStorage.getItem(PRACTICE_KEY)||'null');if(x&&x.id&&x.answers&&x.drafts)practice={...newPractice(),...x};}catch(e){}
+}
+function practiceStarted(){return !!(practice.identity&&Number.isFinite(practice.startedAt)&&practice.startedAt>0);}
+function practiceDuration(){return practice.snapshot?practice.snapshot.elapsedSeconds:practiceStarted()?Math.max(0,Math.floor((Date.now()-practice.startedAt)/1000)):0;}
+function hasPracticeAnswer(q){return selected(practice.answers,q).length>0;}
+function paintPracticeClock(){setText('practiceClock',clockText(practiceDuration()));}
+function runPracticeClock(){if(practiceInterval!==null)clearInterval(practiceInterval);practiceInterval=null;paintPracticeClock();if(practiceStarted()&&!practice.snapshot)practiceInterval=setInterval(paintPracticeClock,500);}
+function syncPracticeFields(){
+ const map={practiceClass:'className',practiceSeat:'seat',practiceName:'name'};
+ for(const [field,key] of Object.entries(map)){
+  const e=$(field);if(practice.identity)e.value=practice.identity[key]||'';
+  e.disabled=practiceStarted();
+ }
+ setText('practiceIdentity',practiceStarted()?'作答資料已確認':'填寫資料後直接點選題目');
+}
+function practiceInitial(){
+ restorePractice();mode('practice');show('practiceSetup',true);show('practiceContent',true);
+ syncPracticeFields();show('practiceSetupError',false);renderPractice();runPracticeClock();refreshPracticeStats();
+}
+function startPractice(){
+ if(practiceStarted())return true;
+ const p={className:$('practiceClass').value.trim(),seat:$('practiceSeat').value.trim(),name:$('practiceName').value.trim()};
+ if(!p.className||!p.seat||!p.name){
+  setText('practiceSetupError','請先填寫班級、座號及姓名，再點選題目。');show('practiceSetupError',true);
+  const missing=!p.className?'practiceClass':!p.seat?'practiceSeat':'practiceName';
+  $('practiceSetup')?.scrollIntoView?.({block:'center',behavior:'auto'});
+  $(missing)?.focus?.();
+  return false;
+ }
+ practice.identity=p;practice.startedAt=Date.now();savePractice();
+ show('practiceSetupError',false);syncPracticeFields();runPracticeClock();
+ return true;
+}
+function practiceRate(q){
+ if(practiceStatsState==='loading')return '讀取中';
+ if(practiceStatsState==='error')return '暫無資料';
+ const x=practiceStats?.[q.id];
+ return x&&x.total>0?Math.round(x.correct/x.total*100)+'%':'尚未有人作答';
+}
+function practiceRateLabel(q){
+ const x=practiceStats?.[q.id];
+ return x&&x.total>0?'完全答對 '+x.correct+'／'+x.total+' 人次':'已交卷作答統計';
+}
+async function refreshPracticeStats(){
+ const epoch=++practiceStatsEpoch;
+ practiceStatsState='loading';updatePracticeRates();
+ try{
+  const key=Object.fromEntries(QUESTIONS.map(q=>[q.id,q.answer.split('')]));
+  let r;
+  if(!validBackend()) throw Error('預覽不連接正式成績');
+  r=await api('practiceStats',{quiz:PRACTICE_SHEET,quizMode:'practice',key:JSON.stringify(key)},1);
+  if(!r.ok||!r.stats||typeof r.stats!=='object')throw Error(r.error||'請更新 Apps Script');
+  if(epoch!==practiceStatsEpoch)return;
+  practiceStats=r.stats;practiceStatsState='ready';
+ }catch(e){
+  if(epoch!==practiceStatsEpoch)return;
+  // Preview is not evidence of live stats; no fabricated percentages.
+  practiceStats=null;practiceStatsState=validBackend()?'error':'ready';
+ }
+ updatePracticeRates();
+}
+function updatePracticeRates(){
+ for(const q of QUESTIONS){
+  const e=$('practiceRate-'+q.id);if(e){e.textContent=practiceRate(q);e.title=practiceRateLabel(q);}
+ }
+ setText('practiceStatsStatus',!validBackend()?'預覽不讀取正式紀錄；以下為無作答資料的版面示範。':practiceStatsState==='error'?'答對率暫時無法取得，請確認後台已更新及測驗分頁存在。':practiceStatsState==='loading'?'正在讀取匿名答對率……':'答對率合併正式測驗與能力選題的已交卷、實際作答人次；全對才算答對。');
+}
+function practiceProgress(){
+ const n=QUESTIONS.filter(hasPracticeAnswer).length;
+ setText('practiceProgress',n+' / '+N);$('practiceFill').style.width=n/N*100+'%';
+ $('practiceSubmit').disabled=!n||!!practice.snapshot;
+}
+function renderPractice(){
+ const n=QUESTIONS.filter(hasPracticeAnswer).length;
+ setText('practiceIdentity',practiceStarted()?'作答資料已確認':'填寫資料後直接點選題目');
+ $('practiceList').replaceChildren();
+ for(const q of QUESTIONS){
+  const [level,hint]=PRACTICE_META[q.id-1]||[2,q.title],done=hasPracticeAnswer(q),correct=done&&points(q,selected(practice.answers,q))===5;
+  const row=document.createElement('article');row.id='practiceRow-'+q.id;row.className='practiceRow';
+  row.innerHTML='<div class="practiceRowHead"><div class="practiceLabel"><button type="button" class="practiceQ '+(done?(correct?'practiceCorrect':'practiceWrong'):'')+'" aria-expanded="'+(practice.open===q.id)+'" aria-controls="practiceBody-'+q.id+'">第 '+q.id+' 題 <span aria-hidden="true">'+(done?(correct?'✓':'✕'):(practice.open===q.id?'▴':'▾'))+'</span></button><small>'+esc(q.skill)+'</small><small>'+esc(hint)+'</small></div><div class="practiceDifficulty" aria-label="預估難度：'+PRACTICE_LEVELS[level-1]+'"><div class="track"><div style="width:'+level*25+'%;background:'+PRACTICE_COLORS[level-1]+'"></div></div><small>'+PRACTICE_LEVELS[level-1]+'</small></div><div id="practiceRate-'+q.id+'" class="practiceRate" title="'+esc(practiceRateLabel(q))+'">'+practiceRate(q)+'</div></div><div id="practiceBody-'+q.id+'" class="practiceBody'+(practice.open===q.id?'':' hidden')+'"></div>';
+  const b=row.querySelector('button');b.onclick=()=>togglePractice(q.id);
+  $('practiceList').append(row);
+  if(practice.open===q.id)renderPracticeBody(q);
+ }
+ practiceProgress();paintPracticeClock();updatePracticeRates();
+ show('practiceFooter',!practice.snapshot);show('practiceResult',!!practice.snapshot);
+ if(practice.snapshot){
+  const g=grade(practice.snapshot.answers,true);
+  setText('practiceResultSummary','已作答 '+g.attempted+'／'+N+' 題｜完全答對 '+g.full+' 題｜練習得分 '+g.score+'%（只計已答題）｜作答時間 '+clockText(practice.snapshot.elapsedSeconds));
+  show('practiceRetry',!practice.confirmed&&validBackend());
+  setText('practiceSaveStatus',practice.confirmed?'作答及時間已確認寫入試算表。':!validBackend()?'預覽作答已完成，不會寫入正式成績。':'尚未確認上傳，請重送。');
+ }
+}
+function togglePractice(qid){
+ if(!startPractice())return;
+ const old=practice.open;practice.open=old===qid?null:qid;savePractice();
+ renderPractice();
+ if(practice.open!==null)$('practiceRow-'+practice.open)?.scrollIntoView({block:'start',behavior:'auto'});
+}
+function goPractice(qid){
+ if(qid<1||qid>N||!startPractice())return;
+ practice.open=qid;savePractice();renderPractice();
+ $('practiceRow-'+qid)?.scrollIntoView({block:'start',behavior:'auto'});
+}
+function renderPracticeBody(q){
+ const body=$('practiceBody-'+q.id);if(!body)return;
+ const done=hasPracticeAnswer(q);
+ if(done){
+  const a=selected(practice.answers,q),raw=points(q,a);
+  body.innerHTML='<div class="practiceFeedback '+(raw===5?'practiceFeedbackGood':'practiceFeedbackBad')+'">'+(raw===5?'答對了！':'未全對')+'｜'+raw+'/5 點</div><p class="correct">正確答案：'+esc(q.answer.split('').join('、'))+'</p><div class="explain">解析：'+esc(q.explain)+'</div><details class="detail"><summary>查看題目及各選項</summary>'+detailHTML(q,a,[],false)+'</details>';
+ }else if(practice.snapshot){
+  body.innerHTML='<p class="small">本次未作答。</p>';
+ }else{
+  body.innerHTML='<h3>'+esc(q.title)+'</h3><span class="tag">'+(q.type==='single'?'單選題':'多選題（應選 '+q.answer.length+' 項）')+'</span><div class="stem">'+esc(q.stem)+'</div>'+(q.figure?'<div class="embeddedFigure">'+q.figure+'</div>':'')+document.querySelector('#quizPanel .reference').outerHTML;
+  const a=selected(practice.drafts,q);
+  q.options.forEach((v,i)=>{
+   const l=LETTERS[i],lab=document.createElement('label'),r=document.createElement('input'),sp=document.createElement('span');
+   lab.className='option'+(a.includes(l)?' checked':'');r.type=q.type==='single'?'radio':'checkbox';r.name='practice-q'+q.id;r.checked=a.includes(l);sp.textContent='('+l+') '+v;
+   r.onchange=()=>{
+    if(practice.snapshot||hasPracticeAnswer(q))return;
+    const current=selected(practice.drafts,q);
+    practice.drafts[q.id]=q.type==='single'?[l]:r.checked?[...new Set([...current,l])].sort():current.filter(x=>x!==l);
+    savePractice();if(q.type==='single'){confirmPractice(q.id);return;}
+    lab.classList.toggle('checked',r.checked);const c=body.querySelector('.practiceConfirm');if(c)c.disabled=!practice.drafts[q.id].length;
+   };
+   lab.append(r,sp);body.append(lab);
+  });
+  if(q.type==='multiple'){
+   const c=document.createElement('button');c.className='btn primary practiceConfirm';c.textContent='確認作答';c.disabled=!a.length;c.onclick=()=>confirmPractice(q.id);body.append(c);
+  }
+ }
+ const nav=document.createElement('div');nav.className='practiceDetailNav';
+ const close=document.createElement('button');close.className='btn';close.textContent='收合題目';close.onclick=()=>togglePractice(q.id);
+ const next=document.createElement('button');next.className='btn primary';next.textContent=q.id===N?'回到選題清單':'下一題';next.onclick=()=>{if(q.id===N){togglePractice(q.id);return;}goPractice(q.id+1);};nav.append(close,next);body.append(nav);
+}
+function confirmPractice(qid){
+ const q=QUESTIONS[qid-1];if(!q||!practiceStarted()||practice.snapshot||hasPracticeAnswer(q))return;
+ const a=selected(practice.drafts,q);if(!a.length)return;
+ practice.answers[qid]=a;delete practice.drafts[qid];savePractice();renderPractice();
+ // Keep the feedback visible rather than jumping to another question.
+ $('practiceBody-'+qid)?.querySelector('.practiceFeedback')?.scrollIntoView({block:'nearest',behavior:'auto'});
+}
+async function uploadPractice(){
+ if(practiceUploading||practice.confirmed||!practice.snapshot)return;
+ if(!validBackend()){setText('practiceSaveStatus','預覽作答已完成，不會寫入正式成績。');return;}
+ practiceUploading=true;$('practiceRetry').disabled=true;setText('practiceSaveStatus','正在上傳並確認成績與作答時間……');
+ try{
+  // 舊後台會忽略作答模式；未更新時絕不可把能力選題誤寫為正式測驗。
+  const ping=await api('ping',{quiz:PRACTICE_SHEET,quizMode:'practice'},1);
+  if(!ping.ok||ping.modeSupported!==true)throw Error('請教師先更新共用 Apps Script（同分頁版）');
+  practice.snapshot={...practice.snapshot,quiz:PRACTICE_SHEET,quizMode:'practice'};savePractice();
+  await post(practice.snapshot);
+  let yes=false;
+  for(let i=0;i<7;i++){
+   await sleep(i?1300:1100);
+   const r=await api('status',{quiz:PRACTICE_SHEET,quizMode:'practice',id:practice.id},1);
+   if(!r.ok)throw Error(r.error||'確認失敗');
+   if(r.recorded){yes=r.timingRecorded===true&&r.modeRecorded===true&&r.quizMode==='practice';break;}
+  }
+  practice.confirmed=yes;savePractice();
+  setText('practiceSaveStatus',yes?'作答及時間已確認寫入試算表。':'寫入尚未確認完整，請重送。');show('practiceRetry',!yes);if(yes)refreshPracticeStats();
+ }catch(e){setText('practiceSaveStatus','上傳未確認：'+e.message+'。請稍後重送。');show('practiceRetry',true);}
+ finally{practiceUploading=false;$('practiceRetry').disabled=false;}
+}
+function submitPractice(){
+ if(!practiceStarted()||practice.snapshot||practiceUploading)return;
+ const a=Object.fromEntries(QUESTIONS.filter(hasPracticeAnswer).map(q=>[q.id,selected(practice.answers,q)]));
+ if(!Object.keys(a).length)return;
+ if(!confirm('確定交卷？只統計已確認的 '+Object.keys(a).length+' 題，未確認／未選題不計分。'))return;
+ practice.snapshot={action:'submit',quiz:PRACTICE_SHEET,quizMode:'practice',id:practice.id,...practice.identity,answers:a,clientScore:grade(a,true).score,elapsedSeconds:practiceDuration(),timerMode:'countup',submitReason:'manual'};
+ practice.open=null;savePractice();runPracticeClock();renderPractice();$('practiceResult')?.scrollIntoView({block:'start'});uploadPractice();
+}
+function restartPractice(){
+ if(practiceUploading||!confirm('確定開始新的能力選題練習？'))return;
+ practice=newPractice();savePractice();syncPracticeFields();show('practiceSetupError',false);show('practiceSetup',true);show('practiceContent',true);renderPractice();runPracticeClock();window.scrollTo(0,0);
+}
+$('practiceRole').onclick=practiceInitial;
+$('practiceRefresh').onclick=refreshPracticeStats;
+$('practiceSubmit').onclick=submitPractice;
+$('practiceRetry').onclick=uploadPractice;
+$('practiceRestart').onclick=restartPractice;
+
 
 try{
 
