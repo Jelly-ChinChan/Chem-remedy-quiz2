@@ -128,6 +128,53 @@ main{max-width:none;margin:0}
 .embeddedFigure table caption{font-weight:750;padding:6px;text-align:left}
 .embeddedFigure img{max-width:100%;height:auto}
 .embeddedFigure .tablewrap{max-height:none}
+/* The timer is always centered between Previous and Next. */
+#quizPanel .questionActions{display:grid;gap:10px}
+.quizNavigation{display:grid;grid-template-columns:minmax(0,1fr) minmax(84px,1.1fr) minmax(0,1fr);gap:8px;align-items:stretch;width:100%}
+.quizNavigation .btn{min-width:0;white-space:nowrap;padding:8px 6px}
+#quizPanel .questionActions #submit{width:100%}
+#quizPanel{scroll-margin-top:8px}
+#reviews .detail{scroll-margin-top:8px}
+.timerChip{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:100px;padding:5px 10px;border:1px solid #a9d4cc;border-radius:10px;background:#e9f6f2;color:var(--teal);line-height:1.15;white-space:nowrap}
+.timerChip span{font-size:12px;font-weight:700}.timerChip strong{font-variant-numeric:tabular-nums;font-size:22px;letter-spacing:.02em}
+.timerChip.urgent{background:#ffefef;color:#b91c1c;border-color:#e78a8a}
+#timerDialog{width:min(460px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto;border:1px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);padding:24px;box-shadow:0 20px 80px #0005}
+#timerDialog::backdrop{background:rgba(9,27,36,.72)}
+#timerDialog h2{font-size:24px}
+.timerFields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.timerFields .fullField{grid-column:1/-1}
+.timerChoices{display:grid;gap:10px}
+.timerChoice{text-align:left;display:flex;flex-direction:column;padding:13px 16px;gap:3px}
+.timerChoice strong{font-size:18px}.timerChoice span{font-size:13px;font-weight:500}
+#timerError{margin:10px 0 0;color:var(--red);font-weight:700}
+#timerCancel{width:100%;margin-top:12px}
+#resultTiming{margin:0 0 12px;font-weight:700;color:var(--navy)}
+/* Mobile: a single-column rail remains visible while the question or explanations scroll. */
+@media(max-width:760px){
+ #studentApp{--railSize:clamp(24px,calc((100dvh - 80px)/20),30px);margin-left:-8px;margin-right:-6px;padding-left:calc(var(--railSize) + 12px)}
+ #studentApp .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+ #questionRail{position:fixed;z-index:20;top:max(6px,env(safe-area-inset-top,0px));left:max(4px,env(safe-area-inset-left,0px));width:calc(var(--railSize) + 8px);max-height:calc(100dvh - max(6px,env(safe-area-inset-top,0px)) - max(6px,env(safe-area-inset-bottom,0px)));padding:3px;margin:0;border-radius:10px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}
+ #questionRail::-webkit-scrollbar{display:none}
+ #questionRail>strong,#questionRail>p{display:none}
+ #progressText{display:block;text-align:center;line-height:1.15;font-size:10px;font-weight:700;white-space:nowrap;color:var(--muted)}
+ #questionRail .progress{height:4px;margin:3px 0 5px}
+ #questionRail .numbergrid{grid-template-columns:1fr;gap:2px}
+ #questionRail .num{width:var(--railSize);height:var(--railSize);min-width:0;padding:0;font-size:13px;line-height:1;border-radius:5px;font-weight:650}
+ #questionRail .num.active{outline:1px solid var(--navy);outline-offset:-1px}
+ #studentApp .studentFields{padding:12px}
+ #quizPanel,#resultPanel{padding:12px;min-width:0}
+ #quizPanel .option{padding:10px 9px;gap:8px}
+ #quizPanel .stem{overflow-wrap:anywhere}
+ #quizPanel .quizNavigation{gap:5px}
+ #quizPanel .quizNavigation .btn{font-size:15px;padding:7px 4px}
+ #quizPanel .timerChip{min-width:0;padding:5px 3px}
+ #quizPanel .timerChip strong{font-size:clamp(17px,5vw,21px)}
+ #quizPanel .timerChip span{font-size:11px}
+ #quizPanel .tag{margin-bottom:4px}
+}
+@media(max-width:360px){#timerDialog{padding:17px}}
+@media(max-width:350px){#quizPanel .quizNavigation{grid-template-columns:minmax(0,1fr) minmax(78px,1fr) minmax(0,1fr)}#quizPanel .quizNavigation .btn{font-size:14px;padding:6px 2px}}
+@media print{#timerDialog{display:none!important}}
 </style>
 </head>
 
@@ -188,7 +235,7 @@ main{max-width:none;margin:0}
 </div>
 
 <div class="layout">
-<aside class="card sidebar">
+<aside class="card sidebar" id="questionRail" aria-label="題號快速切換">
 <strong>作答進度</strong>
 <span id="progressText"></span>
 <div class="progress"><div id="progressFill"></div></div>
@@ -205,10 +252,12 @@ main{max-width:none;margin:0}
 <div id="figure" class="embeddedFigure"></div>
 <details class="detail reference"><summary>參考原子量與常數</summary><p class="small">H＝1.0、Li＝6.94、C＝12.0、N＝14.0、O＝16.0、F＝19.0、Na＝23.0、Mg＝24.3、Si＝28.0、Cl＝35.5、Ca＝40.0、Fe＝55.8、Cu＝63.5；亞佛加厥數＝6.02×10²³ mol⁻¹。</p></details>
 <div id="options"></div>
-<div class="actions">
+<div class="actions questionActions">
+<div class="quizNavigation">
 <button class="btn" id="prev">上一題</button>
-<button class="btn" id="clear">清除此題</button>
+<div id="quizTimer" class="timerChip" role="timer" aria-label="作答計時"><span id="timerModeLabel">尚未開始</span><strong id="timerClock">00:00</strong></div>
 <button class="btn primary" id="next">下一題</button>
+</div>
 <button class="btn primary" id="submit">交卷並記錄成績</button>
 </div>
 </section>
@@ -217,6 +266,7 @@ main{max-width:none;margin:0}
 <h2>化學概念診斷報告</h2>
 <div class="notice warn" id="saveStatus"></div>
 <p id="studentLabel"></p>
+<p id="resultTiming" class="hidden"></p>
 <div class="bigscore" id="totalScore"></div>
 <div class="metrics" id="studentMetrics"></div>
 <div id="diagnosis"></div>
@@ -319,6 +369,21 @@ main{max-width:none;margin:0}
 </main>
 
 <footer id="footer"></footer>
+<dialog id="timerDialog" aria-labelledby="timerTitle">
+  <h2 id="timerTitle">選擇作答計時模式</h2>
+  <p class="small">填寫基本資料並選擇一種計時方式後開始作答。計時開始後，切換頁面或重新整理都不會暫停。</p>
+  <div class="timerFields">
+    <label class="field">班級 <input id="timerClass" type="text" maxlength="20" placeholder="例如 301" autocomplete="off"></label>
+    <label class="field">座號 <input id="timerSeat" type="text" maxlength="8" placeholder="例如 08" autocomplete="off"></label>
+    <label class="field fullField">學生姓名 <input id="timerName" type="text" maxlength="40" placeholder="請輸入姓名" autocomplete="off"></label>
+  </div>
+  <div class="timerChoices">
+    <button class="btn primary timerChoice" id="startUp" type="button"><strong>開啟正計時器</strong><span>從 00:00 開始，沒有時間限制。</span></button>
+    <button class="btn timerChoice" id="startDown" type="button"><strong>開啟倒數計時器</strong><span>限時 20:00，時間到自動交卷。</span></button>
+  </div>
+  <p id="timerError" role="alert" class="hidden"></p>
+  <button class="btn" id="timerCancel" type="button">返回身分選擇</button>
+</dialog>
 <iframe name="uploadFrame" title="資料上傳" hidden></iframe>
 
 <script>
@@ -872,6 +937,7 @@ const LETTERS=['A','B','C','D','E'];
 const N=QUESTIONS.length;
 const MAX=N*5;
 const SKEY='universal_quiz_'+CONFIG.QUIZ_SHEET;
+const COUNTDOWN_SECONDS=20*60;
 
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const pct=(raw,max=MAX)=>Math.round(raw/max*1000)/10;
@@ -904,15 +970,97 @@ let started=false;
 let authEpoch=0;
 let refreshEpoch=0;
 
-let state={
-index:0,
-answers:{},
-id:id(),
-submitted:false,
-confirmed:false,
-snapshot:null,
-uploading:false
-};
+function freshState(){
+return {index:0,answers:{},id:id(),submitted:false,confirmed:false,snapshot:null,uploading:false,timer:null};
+}
+let state=freshState();
+let timerInterval=null;
+
+function clockText(seconds){
+ const n=Math.max(0,Math.floor(seconds));
+ const h=Math.floor(n/3600);
+ const m=Math.floor(n/60)%60;
+ const s=n%60;
+ return (h?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+function durationText(p){
+ return Number.isInteger(p?.elapsedSeconds)&&p.elapsedSeconds>=0?clockText(p.elapsedSeconds):'—';
+}
+function timerModeText(p){
+ return p?.timerMode==='countdown'?'倒數計時':p?.timerMode==='countup'?'正計時':'—';
+}
+function submitReasonText(p){
+ return p?.submitReason==='timeout'?'時間到自動交卷':p?.submitReason==='manual'?'主動交卷':'—';
+}
+function validTimer(t){
+ return !!(t&&['countup','countdown'].includes(t.mode)&&Number.isFinite(t.startedAt)&&t.startedAt>0&&t.identity&&t.identity.className&&t.identity.seat&&t.identity.name);
+}
+function elapsedSeconds(now=Date.now()){
+ if(!validTimer(state.timer))return null;
+ const n=Math.max(0,Math.floor((now-state.timer.startedAt)/1000));
+ return state.timer.mode==='countdown'?Math.min(COUNTDOWN_SECONDS,n):n;
+}
+function expired(now=Date.now()){
+ return validTimer(state.timer)&&state.timer.mode==='countdown'&&now>=state.timer.startedAt+COUNTDOWN_SECONDS*1000;
+}
+function paintTimer(now=Date.now()){
+ const t=state.timer;
+ const elapsed=elapsedSeconds(now);
+ const remaining=t?.mode==='countdown'?Math.max(0,Math.ceil((t.startedAt+COUNTDOWN_SECONDS*1000-now)/1000)):elapsed;
+ setText('timerModeLabel',t?.mode==='countdown'?'剩餘時間':t?.mode==='countup'?'作答時間':'尚未開始');
+ setText('timerClock',clockText(remaining??0));
+ $('quizTimer').classList.toggle('urgent',t?.mode==='countdown'&&remaining<=120);
+}
+function stopTimer(){
+ if(timerInterval!==null){clearInterval(timerInterval);timerInterval=null;}
+}
+function timerTick(){
+ if(!started||state.submitted||!validTimer(state.timer))return;
+ const now=Date.now();
+ paintTimer(now);
+ if(expired(now))finalizeSubmission('timeout',now);
+}
+function runTimer(){
+ stopTimer();
+ if(!state.submitted&&validTimer(state.timer)){
+  timerTick();
+  if(!state.submitted)timerInterval=setInterval(timerTick,250);
+ }
+}
+function openTimerDialog(){
+ if(state.submitted||validTimer(state.timer))return;
+ const p=who();
+ $('timerClass').value=p.className;
+ $('timerSeat').value=p.seat;
+ $('timerName').value=p.name;
+ setText('timerError','');
+ show('timerError',false);
+ if(!$('timerDialog').open)$('timerDialog').showModal();
+}
+function startTimer(modeName){
+ if(state.submitted||validTimer(state.timer))return;
+ const p={className:$('timerClass').value.trim(),seat:$('timerSeat').value.trim(),name:$('timerName').value.trim()};
+ if(!p.className||!p.seat||!p.name){
+  setText('timerError','請先填寫班級、座號及姓名。');
+  show('timerError',true);
+  return;
+ }
+ if(!['countup','countdown'].includes(modeName))return;
+ $('className').value=p.className;
+ $('seat').value=p.seat;
+ $('studentName').value=p.name;
+ state.timer={mode:modeName,startedAt:Date.now(),identity:p};
+ lockIdentity(true);
+ saveLocal();
+ $('timerDialog').close();
+ paintTimer();
+ runTimer();
+}
+function mayAnswer(){
+ if(state.submitted||!validTimer(state.timer))return false;
+ if(expired()){timerTick();return false;}
+ return true;
+}
 
 function validBackend(){
 return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(CONFIG.GAS_URL);
@@ -1203,6 +1351,7 @@ index:Math.max(0,Math.min(N-1,Number(o.index)||0))
 };
 
 if(!state.snapshot)state.submitted=false;
+if(!validTimer(state.timer))state.timer=null;
 
 for(const [k,i] of [
 ['className','className'],
@@ -1210,7 +1359,7 @@ for(const [k,i] of [
 ['name','studentName']
 ]){
 
-$(i).value=o.identity?.[k]||'';
+$(i).value=(state.timer?.identity||o.identity)?.[k]||'';
 
 }
 
@@ -1244,6 +1393,25 @@ window.scrollTo(0,0);
 
 }
 
+function goQuestion(i){
+ if(!mayAnswer()||!Number.isInteger(i)||i<0||i>=N)return false;
+ if(i!==state.index){
+  state.index=i;
+  saveLocal();
+  renderQuestion();
+ }
+ // Every navigation method returns to the new question's beginning, rather than leaving the reader at the previous question's options.
+ $('quizPanel').scrollIntoView({block:'start',behavior:'auto'});
+ return true;
+}
+function stepQuestion(delta){return goQuestion(state.index+delta);}
+function keepRailItemVisible(button){
+ const rail=$('questionRail');
+ if(!button||!(rail.scrollHeight>rail.clientHeight))return;
+ const a=rail.getBoundingClientRect(),b=button.getBoundingClientRect();
+ if(b.top<a.top+3)rail.scrollTop-=a.top+3-b.top;
+ else if(b.bottom>a.bottom-3)rail.scrollTop+=b.bottom-a.bottom+3;
+}
 function nav(){
 
 const answers=state.submitted?
@@ -1258,12 +1426,15 @@ setText('progressText',count+' / '+N);
 
 $('progressFill').style.width=count/N*100+'%';
 $('nav').replaceChildren();
+let currentButton=null;
 
 QUESTIONS.forEach((q,i)=>{
 
 const b=document.createElement('button');
 
 b.textContent=q.id;
+b.setAttribute('aria-label','第 '+q.id+' 題'+(state.submitted?'，查看解析':selected(answers,q).length?'，已作答':'，未作答'));
+if(i===state.index){b.setAttribute('aria-current','true');currentButton=b;}
 
 b.className='num'+
 (state.submitted?
@@ -1276,14 +1447,16 @@ b.onclick=()=>{
 if(state.submitted){
 
 const d=$('review-'+q.id);
+if(!d)return;
+state.index=i;
+saveLocal();
+nav();
 d.open=true;
-d.scrollIntoView({block:'start'});
+d.scrollIntoView({block:'start',behavior:'auto'});
 
 }else{
 
-state.index=i;
-saveLocal();
-renderQuestion();
+goQuestion(i);
 
 }
 
@@ -1292,6 +1465,7 @@ renderQuestion();
 $('nav').append(b);
 
 });
+keepRailItemVisible(currentButton);
 
 }
 
@@ -1334,6 +1508,7 @@ r.checked=chosen.includes(l);
 
 r.onchange=()=>{
 
+if(!mayAnswer()){r.checked=selected(state.answers,q).includes(l);return;}
 // 每次勾選或取消勾選時，重新取得最新作答狀態。
 const current=selected(state.answers,q);
 
@@ -1366,6 +1541,7 @@ $('options').append(lab);
 
 $('prev').disabled=state.index===0;
 $('next').disabled=state.index===N-1;
+paintTimer();
 
 nav();
 
@@ -1486,6 +1662,7 @@ const g=grade(p.answers);
 show('quizPanel',false);
 show('resultPanel',true);
 lockIdentity(true);
+stopTimer();
 
 if(status!==undefined){
 
@@ -1501,6 +1678,8 @@ p.className+' 班 '+p.seat+' 號 '+p.name
 );
 
 setText('totalScore',g.score+' / 100 分');
+show('resultTiming',Number.isInteger(p.elapsedSeconds));
+setText('resultTiming','作答時間：'+durationText(p)+'｜'+timerModeText(p)+'｜'+submitReasonText(p));
 
 html('studentMetrics',
 metricHTML([
@@ -1549,6 +1728,8 @@ try{
 await post(state.snapshot);
 
 let ok=false;
+let scoreRecorded=false;
+const needsTiming=Number.isInteger(state.snapshot.elapsedSeconds);
 
 for(let i=0;i<7;i++){
 
@@ -1559,7 +1740,8 @@ try{
 const r=await api('status',{id:state.id},1);
 
 if(r.ok&&r.recorded){
-ok=true;
+scoreRecorded=true;
+ok=!needsTiming||r.timingRecorded===true;
 break;
 }
 
@@ -1576,8 +1758,8 @@ state.confirmed=ok;
 saveLocal();
 
 renderResults(ok?
-'成績已確認寫入 Google 試算表。':
-'已完成本機計分，尚未確認寫入；請稍後重送。'
+(needsTiming?'成績及作答時間已確認寫入 Google 試算表。':'成績已確認寫入 Google 試算表。'):
+(scoreRecorded?'成績已寫入，但作答時間尚未確認；請教師更新共用 Apps Script 後重新送出。':'已完成本機計分，尚未確認寫入；請稍後重送。')
 );
 
 }catch(e){
@@ -1593,51 +1775,36 @@ $('retry').disabled=false;
 
 }
 
-function submit(){
-
-if(state.submitted)return;
-
-const p=who();
-
-if(!p.className||!p.seat||!p.name){
-
-setText('studentNotice','請先填寫班級、座號及姓名。');
-
-$('studentNotice').className='notice error';
-
-return;
-
+function finalizeSubmission(reason,now=Date.now()){
+ if(state.submitted||!validTimer(state.timer))return;
+ const p=state.timer.identity;
+ const elapsed=elapsedSeconds(now);
+ const a=Object.fromEntries(QUESTIONS.map(q=>[q.id,selected(state.answers,q)]));
+ state.snapshot={
+  action:'submit',quiz:CONFIG.QUIZ_SHEET,id:state.id,...p,
+  answers:a,clientScore:grade(a).score,
+  elapsedSeconds:elapsed,timerMode:state.timer.mode,submitReason:reason
+ };
+ state.submitted=true;
+ state.confirmed=false;
+ stopTimer();
+ saveLocal();
+ if(reason==='timeout'){
+  setText('studentNotice','20 分鐘已到，系統已自動交卷。');
+  $('studentNotice').className='notice warn';
+ }
+ upload();
 }
 
-const missing=QUESTIONS.filter(
-q=>!selected(state.answers,q).length
-).map(q=>q.id);
-
-if(!confirm(missing.length?
-'尚有第 '+missing.join('、')+
-' 題未作答，將以0分計算。確定交卷？':
-'確定交卷並記錄成績？'
-))return;
-
-const a=Object.fromEntries(
-QUESTIONS.map(q=>[q.id,selected(state.answers,q)])
-);
-
-state.snapshot={
-action:'submit',
-quiz:CONFIG.QUIZ_SHEET,
-id:state.id,
-...p,
-answers:a,
-clientScore:grade(a).score
-};
-
-state.submitted=true;
-state.confirmed=false;
-
-saveLocal();
-upload();
-
+function submit(){
+ if(!mayAnswer())return;
+ const missing=QUESTIONS.filter(q=>!selected(state.answers,q).length).map(q=>q.id);
+ const accepted=confirm(missing.length?
+ '尚有第 '+missing.join('、')+' 題未作答，將以0分計算。確定交卷？':
+ '確定交卷並記錄成績？');
+ // A native confirmation dialog may block the timer; enforce the absolute deadline afterward.
+ if(expired()){finalizeSubmission('timeout');return;}
+ if(accepted)finalizeSubmission('manual');
 }
 
 function restart(){
@@ -1646,15 +1813,8 @@ if(state.uploading||
 !confirm('確定重新作答？將建立新答卷。'))
 return;
 
-state={
-index:0,
-answers:{},
-id:id(),
-submitted:false,
-confirmed:false,
-snapshot:null,
-uploading:false
-};
+stopTimer();
+state=freshState();
 
 lockIdentity(false);
 
@@ -1666,6 +1826,7 @@ setText('studentNotice',
 
 saveLocal();
 renderQuestion();
+openTimerDialog();
 
 }
 
@@ -2301,6 +2462,9 @@ table([
 '完全正確',
 
 '部分給分',
+'作答時間',
+'計時模式',
+'交卷方式',
 
 '錯題號'
 
@@ -2321,6 +2485,9 @@ p.g.score+'/100',
 p.g.full,
 
 p.g.partial,
+durationText(p),
+timerModeText(p),
+submitReasonText(p),
 
 p.g.details.filter(
 d=>d.raw<5
@@ -2455,36 +2622,24 @@ show('wrongSection',t==='Wrong');
 // ==================================================
 
 $('studentRole').onclick=()=>{
-
-if(!started){
-
-restore();
-
-started=true;
-
-if(state.submitted){
-
-renderResults(
-
-state.confirmed?
-
-'這份答卷已確認儲存。':
-
-'這份答卷尚未確認上傳。'
-
-);
-
-}else{
-
-renderQuestion();
-
-}
-
-}
-
-mode('student');
-
+ if(!started){restore();started=true;}
+ mode('student');
+ if(state.submitted){
+  renderResults(state.confirmed?'這份答卷已確認儲存。':'這份答卷尚未確認完整上傳。');
+ }else{
+  renderQuestion();
+  lockIdentity(validTimer(state.timer));
+  if(validTimer(state.timer)){runTimer();}
+  else{openTimerDialog();}
+ }
 };
+
+$('startUp').onclick=()=>startTimer('countup');
+$('startDown').onclick=()=>startTimer('countdown');
+$('timerCancel').onclick=()=>{$('timerDialog').close();mode('roles');};
+$('timerDialog').addEventListener('cancel',e=>{e.preventDefault();$('timerCancel').onclick();});
+document.addEventListener('visibilitychange',timerTick);
+window.addEventListener('pageshow',timerTick);
 
 $('teacherRole').onclick=()=>{
 
@@ -2526,38 +2681,62 @@ if(e.key==='Enter')login();
 
 };
 
-$('prev').onclick=()=>{
+$('prev').onclick=()=>stepQuestion(-1);
+$('next').onclick=()=>stepQuestion(1);
 
-if(state.index>0){
-
-state.index--;
-saveLocal();
-renderQuestion();
-
+// Horizontal touch gesture on the question content only. Vertical reading scroll,
+// pinch zoom, controls, and horizontally scrollable figures/tables are not intercepted.
+let swipe=null;
+let suppressSwipeClickUntil=0;
+function horizontalIntent(dx,dy){
+ const ax=Math.abs(dx),ay=Math.abs(dy);
+ if(ax>=16&&ax>ay*1.35)return 'horizontal';
+ if(ay>=14&&ay>ax*1.1)return 'vertical';
+ return null;
 }
-
-};
-
-$('next').onclick=()=>{
-
-if(state.index<N-1){
-
-state.index++;
-saveLocal();
-renderQuestion();
-
+function swipeStep(dx,dy){
+ return Math.abs(dx)>=60&&Math.abs(dx)>Math.abs(dy)*1.45?(dx<0?1:-1):0;
 }
-
-};
-
-$('clear').onclick=()=>{
-
-delete state.answers[QUESTIONS[state.index].id];
-
-saveLocal();
-renderQuestion();
-
-};
+function ignoreSwipeTarget(target,panel){
+ if(!(target instanceof Element))return true;
+ if(target.closest('button,input,select,textarea,summary,a,[contenteditable]'))return true;
+ for(let el=target;el&&el!==panel;el=el.parentElement){
+  if(el.scrollWidth>el.clientWidth+4&&/^(auto|scroll)$/.test(getComputedStyle(el).overflowX))return true;
+ }
+ return false;
+}
+const swipePanel=$('quizPanel');
+swipePanel.addEventListener('touchstart',e=>{
+ swipe=null;
+ if(state.submitted||!validTimer(state.timer)||$('timerDialog').open||e.touches.length!==1||ignoreSwipeTarget(e.target,swipePanel))return;
+ const t=e.touches[0];
+ swipe={id:t.identifier,x:t.clientX,y:t.clientY,direction:null};
+},{passive:true});
+swipePanel.addEventListener('touchmove',e=>{
+ if(!swipe)return;
+ if(e.touches.length!==1){swipe=null;return;}
+ const t=e.touches[0];
+ if(t.identifier!==swipe.id){swipe=null;return;}
+ const dx=t.clientX-swipe.x,dy=t.clientY-swipe.y;
+ swipe.direction=swipe.direction||horizontalIntent(dx,dy);
+ if(swipe.direction==='horizontal'&&e.cancelable)e.preventDefault();
+},{passive:false});
+swipePanel.addEventListener('touchend',e=>{
+ if(!swipe)return;
+ const s=swipe;swipe=null;
+ const t=Array.from(e.changedTouches).find(v=>v.identifier===s.id);
+ if(!t||e.touches.length||s.direction==='vertical')return;
+ const step=swipeStep(t.clientX-s.x,t.clientY-s.y);
+ if(s.direction==='horizontal'&&e.cancelable)e.preventDefault();
+ if(!step)return;
+ if(e.cancelable)e.preventDefault();
+ suppressSwipeClickUntil=Date.now()+350;
+ stepQuestion(step);
+},{passive:false});
+swipePanel.addEventListener('touchcancel',()=>{swipe=null;},{passive:true});
+swipePanel.addEventListener('click',e=>{
+ if(Date.now()<suppressSwipeClickUntil){e.preventDefault();e.stopPropagation();}
+},true);
 
 $('submit').onclick=submit;
 $('retry').onclick=upload;
@@ -2649,7 +2828,7 @@ d.errors.map(e=>
 
 $('exportScores').onclick=()=>csv([
 
-['時間','班級','座號','姓名','百分制','完全正確','部分給分'],
+['時間','班級','座號','姓名','百分制','完全正確','部分給分','作答秒數','作答時間','計時模式','交卷方式'],
 
 ...attempts.filter(
 p=>filterPerson(p,filters())
@@ -2661,7 +2840,12 @@ p.seat,
 p.name,
 p.g.score,
 p.g.full,
-p.g.partial
+
+p.g.partial,
+Number.isInteger(p.elapsedSeconds)?p.elapsedSeconds:'',
+durationText(p),
+timerModeText(p),
+submitReasonText(p)
 
 ])
 
