@@ -1,0 +1,2758 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>複製完整 index.html｜116 學測化學第 2 回</title><style>
+*{box-sizing:border-box}body{margin:0;background:#edf4f6;font-family:system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#193c48;line-height:1.6}
+main{max-width:900px;margin:auto;padding:22px 14px}section{background:white;border:1px solid #dce7eb;padding:20px;border-radius:15px;box-shadow:0 4px 18px #15395012}h1{font-size:clamp(21px,4vw,30px);margin:0 0 5px}p{margin:6px 0 12px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}button{font:inherit;border:1px solid #bdcdd1;border-radius:9px;padding:12px 16px;min-height:48px;background:#fff;font-weight:700;color:#193c48;cursor:pointer}.primary{background:#087e78;color:white;border-color:#087e78}textarea{display:block;width:100%;min-height:440px;height:60vh;padding:12px;font:13px/1.6 monospace;background:#f7fbfc;border:1px solid #bdcdd1;border-radius:8px;resize:vertical;white-space:pre}#status{min-height:1.7em;color:#08754d;font-weight:700}.hint{font-size:14px;color:#596e77}
+</style></head><body><main><section><h1>完整 index.html 程式碼</h1><p>116 學測化學綜合診斷測驗｜第 2 回</p><p class="hint">在瀏覽器中開啟本頁，按「複製完整程式碼」即可貼到 GitHub Pages 的 index.html。也可直接下載 HTML 檔案。</p><div class="actions"><button id="copy" class="primary">複製完整程式碼</button><button id="download">下載 index.html</button><button id="select">全選程式碼</button></div><p id="status" role="status" aria-live="polite"></p><textarea id="source" aria-label="完整 index.html 原始碼" readonly spellcheck="false" wrap="off">&lt;!DOCTYPE html&gt;
+&lt;html lang="zh-Hant"&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;meta name="theme-color" content="#153950"&gt;
+&lt;meta name="referrer" content="no-referrer"&gt;
+&lt;title&gt;116 學測化學綜合診斷測驗｜第 2 回&lt;/title&gt;
+&lt;style&gt;
+:root{--navy:#153950;--teal:#087e78;--bg:#f1f5f7;--ink:#203c49;--muted:#637984;--line:#dbe5e9;--green:#08754d;--red:#c62828}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.65}
+header{text-align:center;background:linear-gradient(115deg,#153950,#0d7777);color:white;padding:21px 12px 31px}
+header h1{font-size:clamp(23px,4vw,32px);margin:0 0 5px}
+header p{font-size:14px;color:#d5efed;margin:0}
+main{max-width:1080px;margin:-15px auto 30px;padding:0 14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:15px;box-shadow:0 5px 20px #1539500e}
+.hidden{display:none!important}
+h2{margin:0 0 12px;font-size:22px}
+h3{font-size:18px;margin:16px 0 8px}
+.small{font-size:13px;color:var(--muted)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:10px 15px;min-height:44px;font-weight:700}
+.primary,.btn.active{background:var(--teal);border-color:var(--teal);color:#fff}
+.actions{display:flex;flex-wrap:wrap;gap:9px;border-top:1px solid var(--line);padding-top:15px;margin-top:16px}
+.actions.noBorder{border:0;margin:0;padding:0}
+.notice{background:#e5f3ef;padding:12px 14px;border-radius:10px;margin-bottom:13px}
+.notice.warn{background:#fff1d9;color:#805313}
+.notice.error{background:#ffe9e9;color:#a63b3b}
+input[type=text],input[type=password],select{width:100%;min-height:43px;border:1px solid #bbccd3;border-radius:9px;padding:9px;background:#fff;color:var(--ink)}
+label.field{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:650}
+.roles{max-width:760px;margin:10px auto;text-align:center}
+.rolegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.role{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:140px;border:2px solid var(--line);border-radius:14px;background:#f7fbfc;color:var(--navy);padding:18px 8px}
+.role strong{font-size:21px}
+.role span{font-size:13px}
+.role .emoji{font-size:33px}
+.role:hover{border-color:var(--teal)}
+.modebar{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:10px;margin-bottom:14px}
+#loginPanel{max-width:550px;margin:0 auto}
+.studentFields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:15px;align-items:start}
+.sidebar{position:sticky;top:10px}
+.progress{height:9px;background:#e2ecef;border-radius:20px;overflow:hidden;margin:11px 0}
+.progress div{height:100%;background:var(--teal);width:0}
+.numbergrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.num{border:1px solid var(--line);border-radius:8px;background:#fff;padding:7px 0}
+.num.done{background:#d9f4e9}
+.num.active{background:var(--navy);color:#fff}
+.num.full{background:#d9f4e9;color:var(--green)}
+.num.bad{background:#ffe4e4;color:var(--red)}
+.tag{display:inline-block;background:#e9f6f2;color:var(--teal);border-radius:20px;padding:3px 10px;font-size:12px;margin-right:5px}
+.stem{white-space:pre-wrap;font-size:17px;margin:16px 0 20px}
+.option{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:13px;margin:9px 0;cursor:pointer}
+.option.checked{background:#eaf8f3;border-color:var(--teal)}
+.option input{margin-top:7px;accent-color:var(--teal)}
+.option span{flex:1}
+.bigscore{font-size:40px;font-weight:800;color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:15px 0}
+.metric{background:#f1f6f7;border-radius:10px;padding:12px 6px;text-align:center}
+.metric strong{display:block;font-size:25px}
+.track{height:12px;background:#e3edef;border-radius:10px;overflow:hidden}
+.track div{height:100%;background:var(--teal)}
+.skill{margin:12px 0}
+.detail{border:1px solid var(--line);border-radius:10px;padding:13px;margin:10px 0;background:#fff}
+.detail summary{font-weight:750;cursor:pointer}
+.explain{background:#eff8f6;border-left:4px solid var(--teal);padding:11px;margin-top:10px}
+.correct{color:var(--green);font-weight:750}
+.wrong{color:var(--red);font-weight:750}
+.qdOption{border:1.5px solid var(--line);padding:11px 12px;border-radius:10px;margin:8px 0;font-size:15px;background:#fff}
+.qdOption.isCorrect{background:#eaf8ee;border-color:#71c89b;color:var(--green);font-weight:700}
+.qdOption.isWrong{background:#fff0f0;border-color:#e35b5b;color:var(--red);font-weight:700}
+.qdTag{display:inline-block;font-size:11px;font-weight:800;border-radius:20px;margin:4px 5px 0 0;padding:2px 8px;background:#d6f1e0;color:var(--green)}
+.qdTag.red{background:#ffdede;color:var(--red)}
+.qdTag.missing{background:#fff0cf;color:#805313}
+.embeddedFigure{margin:12px 0;overflow:auto}
+.embeddedFigure svg{display:block;width:100%;max-width:480px;margin:auto}
+.embeddedFigure table{min-width:0}
+.embeddedFigure td,.embeddedFigure th{text-align:center;white-space:nowrap}
+.tablewrap{overflow:auto;max-height:520px}
+table{width:100%;min-width:600px;border-collapse:collapse;font-size:13px}
+td,th{padding:9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{position:sticky;top:0;background:#f2f7f7}
+.teacherHeading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.filtergrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.filtergrid label,.chartControls label{font-size:13px;display:flex;flex-direction:column;gap:4px}
+.tabs,.chartControls{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chartControls label{flex:1;min-width:135px}
+.chartRow{display:grid;grid-template-columns:minmax(118px,172px) minmax(0,1fr) 78px;gap:10px;align-items:center;border-bottom:1px solid #edf1f2;padding:11px 0}
+.qButton{border:0;border-radius:9px;background:#0b8c80;color:white;font-weight:800;padding:5px 9px}
+.qButton.open{background:#15556d}
+.chartLabel{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.chartLabel small{font-size:11px;color:var(--muted)}
+.chartValue{font-size:13px;font-weight:700;text-align:right}
+.questionDetail{grid-column:1/-1;background:#fbfdfc;border:1px solid #b8ddd2;border-radius:14px;padding:16px}
+.qdTop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.qdTop h3{margin:0}
+.qdClose{border:1px solid var(--line);background:white;font-size:23px;border-radius:8px;width:40px;height:40px;flex:none}
+@media(max-width:760px){
+.layout{grid-template-columns:1fr}
+.sidebar{position:static}
+.numbergrid{grid-template-columns:repeat(10,1fr)}
+.studentFields{grid-template-columns:1fr}
+.filtergrid{grid-template-columns:1fr 1fr}
+.role{min-height:125px}
+.card{padding:15px}
+}
+@media(max-width:550px){
+.filtergrid{grid-template-columns:1fr}
+.numbergrid{grid-template-columns:repeat(8,1fr)}
+.chartRow{grid-template-columns:105px minmax(0,1fr) 52px;gap:7px}
+.chartValue{font-size:11px}
+.teacherHeading{align-items:flex-start}
+.role strong{font-size:18px}
+}
+@media print{
+header,.sidebar,.modebar,.actions,footer,.tabs,.studentFields,.chartControls,.filtergrid{display:none!important}
+.layout{display:block}
+main{max-width:none;margin:0}
+.card{box-shadow:none;border:0}
+.detail{break-inside:avoid}
+.tablewrap{max-height:none;overflow:visible}
+}
+.reference{margin:10px 0;font-size:13px;background:#f8fbfc}
+.embeddedFigure table caption{font-weight:750;padding:6px;text-align:left}
+.embeddedFigure img{max-width:100%;height:auto}
+.embeddedFigure .tablewrap{max-height:none}
+&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+&lt;header&gt;
+&lt;h1 id="pageTitle"&gt;&lt;/h1&gt;
+&lt;p id="pageSubtitle"&gt;&lt;/p&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+&lt;section class="card roles" id="roles"&gt;
+&lt;h2&gt;請選擇您的身分&lt;/h2&gt;
+&lt;div class="rolegrid"&gt;
+&lt;button class="role" id="studentRole"&gt;
+&lt;span class="emoji"&gt;🎓&lt;/span&gt;
+&lt;strong&gt;我是學生&lt;/strong&gt;
+&lt;span id="studentRoleText"&gt;&lt;/span&gt;
+&lt;/button&gt;
+&lt;button class="role" id="teacherRole"&gt;
+&lt;span class="emoji"&gt;📊&lt;/span&gt;
+&lt;strong&gt;我是教師&lt;/strong&gt;
+&lt;span&gt;登入教師錯題分析&lt;/span&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;div class="modebar hidden" id="modebar"&gt;
+&lt;button class="btn" id="back"&gt;← 返回身分選擇&lt;/button&gt;
+&lt;strong id="modeLabel"&gt;&lt;/strong&gt;
+&lt;/div&gt;
+
+&lt;section class="card hidden" id="loginPanel"&gt;
+&lt;h2&gt;教師身分驗證&lt;/h2&gt;
+&lt;label class="field"&gt;教師密碼
+&lt;input type="password" id="password" maxlength="128" autocomplete="current-password"&gt;
+&lt;/label&gt;
+&lt;div class="actions"&gt;
+&lt;button class="btn primary" id="loginBtn"&gt;登入教師後台&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id="loginMsg" class="notice warn hidden"&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;div id="studentApp" class="hidden"&gt;
+&lt;section class="card studentFields"&gt;
+&lt;label class="field"&gt;班級
+&lt;input id="className" type="text" maxlength="20" placeholder="例如 301"&gt;
+&lt;/label&gt;
+&lt;label class="field"&gt;座號
+&lt;input id="seat" type="text" maxlength="8" placeholder="例如 08"&gt;
+&lt;/label&gt;
+&lt;label class="field"&gt;學生姓名
+&lt;input id="studentName" type="text" maxlength="40" placeholder="請輸入姓名"&gt;
+&lt;/label&gt;
+&lt;/section&gt;
+
+&lt;div id="studentNotice" class="notice"&gt;
+每題原始點數為5分，多選可部分給分，最後換算為百分制。
+&lt;/div&gt;
+
+&lt;div class="layout"&gt;
+&lt;aside class="card sidebar"&gt;
+&lt;strong&gt;作答進度&lt;/strong&gt;
+&lt;span id="progressText"&gt;&lt;/span&gt;
+&lt;div class="progress"&gt;&lt;div id="progressFill"&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="numbergrid" id="nav"&gt;&lt;/div&gt;
+&lt;p class="small"&gt;可點選題號切換題目。交卷後可點題號查看解析。&lt;/p&gt;
+&lt;/aside&gt;
+
+&lt;section class="card" id="quizPanel"&gt;
+&lt;span class="tag" id="stage"&gt;&lt;/span&gt;
+&lt;span class="tag" id="skill"&gt;&lt;/span&gt;
+&lt;span class="tag" id="qtype"&gt;&lt;/span&gt;
+&lt;h2 id="qtitle"&gt;&lt;/h2&gt;
+&lt;div class="stem" id="stem"&gt;&lt;/div&gt;
+&lt;div id="figure" class="embeddedFigure"&gt;&lt;/div&gt;
+&lt;details class="detail reference"&gt;&lt;summary&gt;參考原子量與常數&lt;/summary&gt;&lt;p class="small"&gt;H＝1.0、Li＝6.94、C＝12.0、N＝14.0、O＝16.0、F＝19.0、Na＝23.0、Mg＝24.3、Si＝28.0、Cl＝35.5、Ca＝40.0、Fe＝55.8、Cu＝63.5；亞佛加厥數＝6.02×10²³ mol⁻¹。&lt;/p&gt;&lt;/details&gt;
+&lt;div id="options"&gt;&lt;/div&gt;
+&lt;div class="actions"&gt;
+&lt;button class="btn" id="prev"&gt;上一題&lt;/button&gt;
+&lt;button class="btn" id="clear"&gt;清除此題&lt;/button&gt;
+&lt;button class="btn primary" id="next"&gt;下一題&lt;/button&gt;
+&lt;button class="btn primary" id="submit"&gt;交卷並記錄成績&lt;/button&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class="card hidden" id="resultPanel"&gt;
+&lt;h2&gt;化學概念診斷報告&lt;/h2&gt;
+&lt;div class="notice warn" id="saveStatus"&gt;&lt;/div&gt;
+&lt;p id="studentLabel"&gt;&lt;/p&gt;
+&lt;div class="bigscore" id="totalScore"&gt;&lt;/div&gt;
+&lt;div class="metrics" id="studentMetrics"&gt;&lt;/div&gt;
+&lt;div id="diagnosis"&gt;&lt;/div&gt;
+&lt;div class="actions"&gt;
+&lt;button class="btn primary" id="retry"&gt;再確認／重送成績&lt;/button&gt;
+&lt;button class="btn" id="download"&gt;下載錯題 CSV&lt;/button&gt;
+&lt;button class="btn" id="print"&gt;列印&lt;/button&gt;
+&lt;button class="btn" id="restart"&gt;重新作答&lt;/button&gt;
+&lt;/div&gt;
+&lt;h3&gt;逐題解析&lt;/h3&gt;
+&lt;div id="reviews"&gt;&lt;/div&gt;
+&lt;/section&gt;
+&lt;/div&gt;&lt;/div&gt;
+
+&lt;div id="teacherApp" class="hidden"&gt;
+
+&lt;section class="card"&gt;
+&lt;div class="teacherHeading"&gt;
+&lt;h2&gt;教師錯題分析後台&lt;/h2&gt;
+&lt;button class="btn" id="logout"&gt;登出&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class="notice" id="teacherStatus"&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;div id="teacherContent" class="hidden"&gt;
+
+&lt;section class="card"&gt;
+&lt;div class="metrics" id="teacherMetrics"&gt;&lt;/div&gt;
+&lt;h2 id="chartHeading"&gt;&lt;/h2&gt;
+&lt;div class="chartControls"&gt;
+&lt;label&gt;統計範圍
+&lt;select id="scope"&gt;
+&lt;option value="all"&gt;整體&lt;/option&gt;
+&lt;option value="class"&gt;班級&lt;/option&gt;
+&lt;option value="student"&gt;個人&lt;/option&gt;
+&lt;/select&gt;
+&lt;/label&gt;
+&lt;label class="hidden" id="scopeClassWrap"&gt;選擇班級
+&lt;select id="scopeClass"&gt;&lt;/select&gt;
+&lt;/label&gt;
+&lt;label class="hidden" id="scopeStudentWrap"&gt;選擇學生
+&lt;select id="scopeStudent"&gt;&lt;/select&gt;
+&lt;/label&gt;
+&lt;/div&gt;
+&lt;p class="small" id="chartSummary"&gt;&lt;/p&gt;
+&lt;div id="chart"&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class="card"&gt;
+&lt;div class="filtergrid"&gt;
+&lt;label&gt;班級&lt;select id="classFilter"&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;label&gt;姓名／座號
+&lt;input type="text" id="search" placeholder="搜尋學生"&gt;
+&lt;/label&gt;
+&lt;label&gt;題號&lt;select id="qfilter"&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;label&gt;得分狀態
+&lt;select id="scoreFilter"&gt;
+&lt;option value=""&gt;所有未全對&lt;/option&gt;
+&lt;option value="zero"&gt;零分／未答&lt;/option&gt;
+&lt;option value="partial"&gt;部分給分&lt;/option&gt;
+&lt;/select&gt;
+&lt;/label&gt;
+&lt;/div&gt;
+
+&lt;div class="actions"&gt;
+&lt;button class="btn" id="refresh"&gt;重新整理&lt;/button&gt;
+&lt;button class="btn" id="exportWrong"&gt;匯出錯題 CSV&lt;/button&gt;
+&lt;button class="btn" id="exportDiagnosis"&gt;匯出診斷 CSV&lt;/button&gt;
+&lt;button class="btn" id="exportScores"&gt;匯出成績 CSV&lt;/button&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;div class="tabs"&gt;
+&lt;button class="btn active" id="tabQuestions"&gt;各題錯誤率&lt;/button&gt;
+&lt;button class="btn" id="tabStudents"&gt;學生成績&lt;/button&gt;
+&lt;button class="btn" id="tabWrong"&gt;學生錯題&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;section id="questionSection" class="card"&gt;
+&lt;h2&gt;各題未全對率&lt;/h2&gt;
+&lt;div class="tablewrap" id="questionTable"&gt;&lt;/div&gt;
+&lt;h3&gt;常見迷思概念（最新答卷）&lt;/h3&gt;
+&lt;div id="misconceptions"&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id="studentSection" class="card hidden"&gt;
+&lt;h2&gt;學生成績（所有交卷）&lt;/h2&gt;
+&lt;div class="tablewrap" id="studentTable"&gt;&lt;/div&gt;
+&lt;h3&gt;最新答卷個人診斷&lt;/h3&gt;
+&lt;div id="teacherDiagnosis"&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section id="wrongSection" class="card hidden"&gt;
+&lt;h2&gt;學生錯題（最新答卷）&lt;/h2&gt;
+&lt;p id="wrongCount"&gt;&lt;/p&gt;
+&lt;div id="wrongList"&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;/div&gt;&lt;/div&gt;
+&lt;/main&gt;
+
+&lt;footer id="footer"&gt;&lt;/footer&gt;
+&lt;iframe name="uploadFrame" title="資料上傳" hidden&gt;&lt;/iframe&gt;
+
+&lt;script&gt;
+'use strict';
+
+// ==================================================
+// 未來新增測驗，只修改 CONFIG 與 QUESTIONS
+// ==================================================
+
+const CONFIG={
+ TITLE:'116 學測化學綜合診斷測驗｜第 2 回',
+ GAS_URL:'https://script.google.com/macros/s/AKfycbzAy0mPrkDstVXvvDcgy5FT_q7hp5Ic-38RwZ-2yrFGUi-3t501yorNyxP0zFAJBRxA/exec',
+ QUIZ_SHEET:'quiz_chem_116_round2',
+ STAGES:['基礎觀念','觀念應用','跨概念整合']
+};
+
+// ==================================================
+// 20 題完整題庫（第 2 回；原始題號保留）
+// ==================================================
+
+const QUESTIONS=[
+  {
+    "id": 1,
+    "original": 2,
+    "stage": 3,
+    "type": "single",
+    "skill": "物質變化與能量",
+    "title": "冰雪融化與煮沸",
+    "stem": "登山者常以爐具將冰雪融化並煮沸。已知水的莫耳熔化熱為 6.01 kJ/mol、莫耳汽化熱為 40.7 kJ/mol，液態水的比熱為 4.18 J/(g·℃)。將 36.0 g、0 ℃ 的冰，在 1 atm 下完全轉變為 100 ℃ 的水蒸氣，共需吸收熱量約多少 kJ？",
+    "options": [
+      "12.0",
+      "15.1",
+      "27.1",
+      "93.4",
+      "108"
+    ],
+    "answer": "E",
+    "explain": "36.0 g 水為 2.00 mol。0 ℃ 冰熔化：2.00×6.01＝12.02 kJ；液態水升溫：36.0×4.18×100÷1000＝15.048 kJ；100 ℃ 水汽化：2.00×40.7＝81.4 kJ。總計 108.468 kJ，約 108 kJ。三階段皆須吸熱。",
+    "diag": [
+      "只計入熔化熱，漏掉升溫與汽化",
+      "只計入液態水升溫，漏掉兩次相變化",
+      "只計入熔化與升溫，漏掉汽化熱",
+      "只計入熔化與汽化，漏掉液態水升溫",
+      "三個階段熱量相加才完整"
+    ],
+    "figure": ""
+  },
+  {
+    "id": 2,
+    "original": 3,
+    "stage": 2,
+    "type": "single",
+    "skill": "化學式與化學計量",
+    "title": "氮氧化合物",
+    "stem": "甲、乙、丙三種化合物都只由氮與氧組成。分析發現，與 7.00 g 氮化合的氧，在甲、乙、丙中分別為 4.00 g、8.00 g、16.00 g。若甲的化學式為 N₂O，則丙的化學式可能為下列何者？",
+    "options": [
+      "NO",
+      "NO₂",
+      "N₂O₃",
+      "N₂O₅",
+      "NO₃"
+    ],
+    "answer": "B",
+    "explain": "固定氮的質量，氧的質量比為 4：8：16＝1：2：4。甲 N₂O 的 O/N 原子數比為 1/2；丙為其 4 倍，即 O/N＝2，可能為 NO₂。也可用 7/14＝0.50 mol N 與 16/16＝1.00 mol O 求比值。",
+    "diag": [
+      "NO 的 O/N＝1，不符合丙的比例",
+      "NO₂ 的 O/N＝2，符合四倍氧質量",
+      "N₂O₃ 的 O/N＝1.5，不符合",
+      "N₂O₅ 的 O/N＝2.5，不符合",
+      "NO₃ 的 O/N＝3，不符合"
+    ],
+    "figure": ""
+  },
+  {
+    "id": 3,
+    "original": 4,
+    "stage": 1,
+    "type": "single",
+    "skill": "原子結構與化學鍵",
+    "title": "煙火發光原理",
+    "stem": "跨年煙火的紅、黃、綠等顏色，來自煙火中不同金屬元素受熱時發出的光，例如鈉發黃光、鍶發紅光、銅的化合物發藍綠光。下列有關煙火發光原理的敘述，何者正確？",
+    "options": [
+      "電子由低能階躍遷到高能階時，會放出特定顏色的光",
+      "煙火的顏色來自金屬原子核發生核分裂所放出的能量",
+      "同一種元素在任何條件下，都只能發出單一波長的光",
+      "電子受熱躍遷到高能階後，再回到低能階時以光的形式放出能量；各元素的能階差不同，所以發出的光顏色不同",
+      "煙火的顏色來自金屬燃燒產生的 CO₂"
+    ],
+    "answer": "D",
+    "explain": "電子受到激發由低能階躍遷至高能階需吸收能量；回到較低能階時，放出與能階差相應的光子（ΔE＝hν）。不同元素有不同能階結構；同一元素也可有多條特徵光譜線。這不是核分裂或 CO₂ 的發光。",
+    "diag": [
+      "低能階至高能階是吸收能量",
+      "電子能階轉換不是原子核分裂",
+      "同一元素可有多個能階差與多條譜線",
+      "正確掌握激發、回落及放光的關係",
+      "特徵焰色不來自 CO₂"
+    ],
+    "figure": ""
+  },
+  {
+    "id": 4,
+    "original": 6,
+    "stage": 1,
+    "type": "single",
+    "skill": "原子結構與化學鍵",
+    "title": "金屬與合金",
+    "stem": "我國現行伍拾圓硬幣以鋁青銅（以銅為主，加入鋁等金屬的合金）鑄造，筆電外殼則常用鋁鎂合金。下列有關金屬與合金的敘述，何者正確？",
+    "options": [
+      "金屬受外力時，原子層可以相對滑動，而可自由移動的價電子仍能維持鍵結，因此金屬具有延展性",
+      "金屬鍵是金屬陽離子與陰離子之間的靜電引力",
+      "合金是兩種以上的金屬以固定比例形成的化合物",
+      "金屬在固態時不導電，熔融後才能導電",
+      "所有金屬元素在常溫常壓下都是固體"
+    ],
+    "answer": "A",
+    "explain": "金屬鍵可用金屬離子與離域價電子間的吸引力來解釋，原子層滑動仍能維持鍵結，因此具有延展性。金屬固態已有可移動電子而可導電；合金組成不一定固定，汞在常溫常壓為液態。",
+    "diag": [
+      "離域電子維持金屬鍵，解釋延展性",
+      "此敘述是離子鍵模型，不是金屬鍵",
+      "合金通常不必具有固定組成比例",
+      "金屬固態就有離域電子可導電",
+      "汞是常溫液態金屬的反例"
+    ],
+    "figure": ""
+  },
+  {
+    "id": 5,
+    "original": 7,
+    "stage": 2,
+    "type": "single",
+    "skill": "化學式與化學計量",
+    "title": "咖啡因分子式",
+    "stem": "咖啡因是咖啡與茶中的提神成分。經分析，咖啡因的質量百分組成為 C 49.5%、H 5.2%、N 28.9%、O 16.5%，分子量為 194。咖啡因的分子式為下列何者？",
+    "options": [
+      "C₄H₅N₂O",
+      "C₅H₅N₅",
+      "C₈H₁₀N₄O",
+      "C₁₀H₁₂N₄O",
+      "C₈H₁₀N₄O₂"
+    ],
+    "answer": "E",
+    "explain": "假設樣本 100 g：C 為 49.5/12≈4.125 mol、H 為 5.2/1＝5.2 mol、N 為 28.9/14≈2.064 mol、O 為 16.5/16≈1.031 mol。除以最小值後約 4：5：2：1，實驗式 C₄H₅N₂O，式量 97。194÷97＝2，所以分子式是 C₈H₁₀N₄O₂。百分組成加總的微小差異源於四捨五入。",
+    "diag": [
+      "此為實驗式，分子量僅 97",
+      "缺少氧，且元素比例錯誤",
+      "氧原子數應為 2，分子量也不符",
+      "碳氫氧原子比例與分子量不符",
+      "先求實驗式，再依分子量乘以二"
+    ],
+    "figure": ""
+  },
+  {
+    "id": 6,
+    "original": 9,
+    "stage": 2,
+    "type": "single",
+    "skill": "化學式與化學計量",
+    "title": "氫冶金",
+    "stem": "傳統高爐以焦炭還原鐵礦，會排放大量 CO₂。國際鋼鐵業正積極發展「氫冶金」，以氫氣取代焦炭作為還原劑：\n\nFe₂O₃(s) ＋ 3H₂(g) → 2Fe(s) ＋ 3H₂O(g)\n\n依此反應，生產 1.00 公噸的鐵，理論上至少需要氫氣約多少公斤？",
+    "options": [
+      "18",
+      "27",
+      "36",
+      "54",
+      "108"
+    ],
+    "answer": "D",
+    "explain": "反應中 3 mol H₂ 生成 2 mol Fe。2 mol Fe 質量為 111.6 g，需 3 mol H₂＝6.0 g。1.00 公噸鐵＝1000 kg，氫氣質量＝1000×6.0/111.6≈53.8 kg，約 54 kg。",
+    "diag": [
+      "未正確使用 3：2 的莫耳係數",
+      "氫氣 H₂ 的莫耳質量是 2 g/mol，不是 1",
+      "須同時使用反應係數比與莫耳質量",
+      "先求 2 mol Fe 對應 3 mol H₂ 的質量比",
+      "注意不應額外乘以二"
+    ],
+    "figure": ""
+  },
+  {
+    "id": 7,
+    "original": 11,
+    "stage": 3,
+    "type": "single",
+    "skill": "實驗操作與分析",
+    "title": "消毒水的濃度配製",
+    "stem": "2025 年 9 月，花蓮馬太鞍溪堰塞湖溢流，光復鄉市區嚴重淹水。災後清理家園時，常以稀釋的漂白水進行環境消毒。已知市售漂白水含次氯酸鈉（NaClO）約 5%（質量百分率），環境消毒常用的濃度約為 500 ppm。欲配製 10.0 L 的 500 ppm 消毒水，約需市售漂白水多少毫升？（溶液密度均以 1.0 g/mL 計）",
+    "options": [
+      "1.0",
+      "10",
+      "50",
+      "100",
+      "500"
+    ],
+    "answer": "D",
+    "explain": "依題設密度，10.0 L 溶液質量為 10.0 kg；500 ppm＝500 mg/kg，需 NaClO 5000 mg＝5.0 g。5% 原液每 100 g 含 5 g NaClO，故需 100 g 原液＝100 mL。亦可用 5%＝50000 ppm，稀釋 100 倍。",
+    "diag": [
+      "混淆 ppm 與重量百分率的倍率",
+      "10 L 需要稀釋 100 倍，不是 1000 倍",
+      "5.0 g 溶質須除以質量分率 0.05",
+      "正確使用濃度、體積與密度單位",
+      "確認 ppm 表示百萬分率，不是千分率"
+    ],
+    "figure": ""
+  },
+  {
+    "id": 8,
+    "original": 12,
+    "stage": 2,
+    "type": "single",
+    "skill": "物質變化與能量",
+    "title": "液態暖暖包",
+    "stem": "「液態暖暖包」內裝有醋酸鈉溶液，平時為透明液體；按壓袋中的小金屬片後，會迅速析出大量白色晶體並放出熱量。下列敘述何者正確？",
+    "options": [
+      "使用前，袋中的醋酸鈉溶液為未飽和溶液",
+      "晶體析出的過程會吸收熱量",
+      "使用後，將暖暖包放入冰水中，晶體即可溶解而重複使用",
+      "此暖暖包的放熱原理與鐵粉暖暖包相同，都是氧化還原反應",
+      "使用前，袋中為過飽和溶液；晶體析出後，剩下的溶液為飽和溶液"
+    ],
+    "answer": "E",
+    "explain": "使用前醋酸鈉溶液處於過飽和的亞穩定狀態，按壓金屬片促使成核、結晶並放熱。結晶達平衡後，剩餘溶液為飽和溶液；要重複使用須供熱使晶體重新溶解，再冷卻形成過飽和溶液。這是溶解與結晶現象，而非鐵粉氧化還原。",
+    "diag": [
+      "未飽和溶液還能繼續溶解溶質，不易突然大量結晶",
+      "題文已說明結晶放熱",
+      "需要供熱重新溶解晶體，不是以冰水冷卻",
+      "結晶與鐵粉氧化屬不同機制",
+      "理解過飽和、成核、結晶及飽和平衡"
+    ],
+    "figure": ""
+  },
+  {
+    "id": 9,
+    "original": 13,
+    "stage": 2,
+    "type": "single",
+    "skill": "酸鹼與氧化還原",
+    "title": "胃藥與胃酸",
+    "stem": "某胃藥每錠含氫氧化鎂（Mg(OH)₂，式量 58.3）0.290 g。若以濃度 0.100 M 的鹽酸模擬胃酸，則一錠胃藥最多可中和該鹽酸約多少毫升？",
+    "options": [
+      "25",
+      "50",
+      "100",
+      "200",
+      "1000"
+    ],
+    "answer": "C",
+    "explain": "Mg(OH)₂ ＋ 2HCl → MgCl₂ ＋ 2H₂O。Mg(OH)₂ 的莫耳數＝0.290/58.3≈0.00497 mol，可中和 0.00995 mol HCl。體積＝n/M＝0.0995 L＝99.5 mL，約 100 mL。",
+    "diag": [
+      "每 mol Mg(OH)₂ 可中和 2 mol HCl，不是半莫耳",
+      "忘記氫氧化鎂含兩個 OH⁻，係數為 1：2",
+      "正確配平後用莫耳濃度換算體積",
+      "重複使用了二倍係數",
+      "注意 L 與 mL 的換算及量級"
+    ],
+    "figure": ""
+  },
+  {
+    "id": 10,
+    "original": 14,
+    "stage": 2,
+    "type": "single",
+    "skill": "酸鹼與氧化還原",
+    "title": "膽礬與鐵釜",
+    "stem": "北宋沈括《夢溪筆談》記載，信州鉛山有苦泉，「挹其水熬之，則成膽礬」，又說「熬膽礬鐵釜，久之亦化為銅」。膽礬的主成分為硫酸銅，其反應可表示為 Fe ＋ Cu²⁺ → Fe²⁺ ＋ Cu。下列有關此反應的敘述，何者正確？",
+    "options": [
+      "鐵在反應中得到電子而被還原",
+      "反應進行時，溶液的藍色逐漸加深",
+      "Cu²⁺ 得到電子被還原成銅",
+      "由此反應可知，銅的活性大於鐵",
+      "反應後，溶液的總質量增加"
+    ],
+    "answer": "C",
+    "explain": "Fe → Fe²⁺＋2e⁻，鐵失電子被氧化；Cu²⁺＋2e⁻→Cu，銅離子得電子被還原。Cu²⁺ 濃度降低，原本藍色逐漸變淡，鐵較銅活潑。每反應 1 mol，溶液加入 55.8 g Fe、移除 63.5 g Cu，溶液質量減少約 7.7 g。",
+    "diag": [
+      "鐵的氧化數由 0 升至 +2，失去電子",
+      "Cu²⁺ 被消耗，藍色逐漸減弱",
+      "得電子和氧化數降低都代表還原",
+      "能置換銅離子的鐵較活潑",
+      "進入溶液的鐵比離開溶液的銅質量小"
+    ],
+    "figure": ""
+  },
+  {
+    "id": 11,
+    "original": 16,
+    "stage": 2,
+    "type": "multiple",
+    "skill": "實驗操作與分析",
+    "title": "簡單蒸餾",
+    "stem": "金門高粱酒是將高粱發酵後，再以蒸餾提高酒精濃度。實驗室中進行簡單蒸餾時，下列敘述哪些正確？（應選 3 項）",
+    "options": [
+      "溫度計的球部應置於蒸餾瓶支管口附近",
+      "蒸餾是利用混合物中各成分沸點的不同來分離",
+      "冷凝管的冷卻水應由上方入口進入、下方出口流出",
+      "將酒精水溶液蒸餾，所得餾出液為純乙醇",
+      "蒸餾瓶內應加入沸石，以防止突沸"
+    ],
+    "answer": "ABE",
+    "explain": "A：球部位於支管口附近，才能量到即將進入冷凝管的蒸氣溫度。B：蒸餾利用揮發性（沸點）的差異。C：冷卻水應下進上出，讓冷凝套管充滿水。D：簡單蒸餾通常只能提高乙醇濃度，且乙醇水系統有共沸限制，不能直接得到純乙醇。E：沸石提供氣泡形成位置，降低突沸風險。",
+    "diag": [
+      "溫度計需量測進入支管的蒸氣溫度",
+      "以沸點或揮發性差異分離混合物",
+      "冷凝水應下進上出",
+      "提高濃度不等於產物為純乙醇",
+      "沸石應於加熱前加入以防突沸"
+    ],
+    "figure": ""
+  },
+  {
+    "id": 12,
+    "original": 17,
+    "stage": 1,
+    "type": "multiple",
+    "skill": "原子結構與化學鍵",
+    "title": "離子電子數",
+    "stem": "下列哪些粒子所含的電子總數與氖（Ne）原子相同？（應選 3 項）",
+    "options": [
+      "Na⁺",
+      "Cl⁻",
+      "O²⁻",
+      "Al³⁺",
+      "S²⁻"
+    ],
+    "answer": "ACD",
+    "explain": "Ne 的原子序為 10，所以電子數為 10。Na⁺：11−1＝10；Cl⁻：17＋1＝18；O²⁻：8＋2＝10；Al³⁺：13−3＝10；S²⁻：16＋2＝18。",
+    "diag": [
+      "陽離子電子數為原子序減去正電荷數",
+      "Cl⁻ 有 18 個電子，與 Ar 等電子",
+      "O²⁻ 有 10 個電子，陰離子需加電子",
+      "Al³⁺ 有 10 個電子，失去 3 個電子",
+      "S²⁻ 有 18 個電子，與 Ar 等電子"
+    ],
+    "figure": ""
+  },
+  {
+    "id": 13,
+    "original": 18,
+    "stage": 2,
+    "type": "multiple",
+    "skill": "有機與環境化學",
+    "title": "有機分子的結構與性質",
+    "stem": "乙醇（C₂H₅OH）、二甲醚（CH₃OCH₃）與乙酸（CH₃COOH）都是常見的有機化合物。下列敘述哪些正確？（應選 3 項）",
+    "options": [
+      "乙醇分子含有羥基（−OH），因此其水溶液呈鹼性",
+      "乙醇與二甲醚的分子式相同、結構不同，互為同分異構物",
+      "乙酸的實驗式與葡萄糖的實驗式相同",
+      "甲烷（CH₄）分子中的五個原子位於同一平面",
+      "乙酸分子含有羧基，其水溶液呈酸性"
+    ],
+    "answer": "BCE",
+    "explain": "A：醇的羥基不等同於游離的 OH⁻，乙醇水溶液近中性。B：兩者分子式皆為 C₂H₆O，分別是醇與醚。C：乙酸 C₂H₄O₂ 與葡萄糖 C₆H₁₂O₆ 的最簡原子比均為 CH₂O。D：甲烷為正四面體。E：羧基可在水中部分解離出 H⁺，乙酸為弱酸。",
+    "diag": [
+      "羥基（共價鍵）不等於可游離的氫氧根離子",
+      "相同分子式但不同結構是同分異構物",
+      "將分子式各原子數約成最簡整數比",
+      "甲烷的碳周圍有四個鍵，為正四面體",
+      "乙酸含羧基，為弱酸"
+    ],
+    "figure": ""
+  },
+  {
+    "id": 14,
+    "original": 20,
+    "stage": 2,
+    "type": "multiple",
+    "skill": "酸鹼與氧化還原",
+    "title": "酸鹼指示劑",
+    "stem": "表 1 為三種酸鹼指示劑的變色範圍。在 25 ℃ 下，將這些指示劑分別滴入檸檬汁（pH 2.3）、食鹽水（pH 7.0）與肥皂水（pH 10.5）中。下列敘述哪些正確？（應選 3 項）",
+    "options": [
+      "檸檬汁滴入甲基紅呈紅色",
+      "肥皂水滴入酚酞呈無色",
+      "食鹽水滴入溴瑞香草酚藍呈綠色",
+      "檸檬汁滴入溴瑞香草酚藍呈藍色",
+      "食鹽水滴入酚酞呈無色"
+    ],
+    "answer": "ACE",
+    "explain": "A：2.3 低於甲基紅變色範圍 4.2～6.3，呈紅色。B：10.5 高於酚酞變色範圍，呈紅（粉紅）色。C：7.0 位於溴瑞香草酚藍 6.0～7.6 的變色範圍，常見為綠色。D：2.3 低於該範圍，呈黃色。E：7.0 低於酚酞變色範圍，呈無色。",
+    "diag": [
+      "pH 低於甲基紅範圍，呈酸性側紅色",
+      "肥皂水 pH 10.5 高於 10.0，呈紅色",
+      "變色範圍內會呈酸鹼兩種顏色的混合色",
+      "檸檬汁使 BTB 呈酸性側黃色",
+      "pH 7.0 低於酚酞最低變色 pH，仍無色"
+    ],
+    "figure": "&lt;div class=\"tablewrap\"&gt;&lt;table aria-label=\"酸鹼指示劑變色範圍\"&gt;&lt;caption&gt;表 1　酸鹼指示劑變色範圍&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;指示劑&lt;/th&gt;&lt;th&gt;變色範圍（pH）&lt;/th&gt;&lt;th&gt;酸性側顏色&lt;/th&gt;&lt;th&gt;鹼性側顏色&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;甲基紅&lt;/td&gt;&lt;td&gt;4.2～6.3&lt;/td&gt;&lt;td&gt;紅&lt;/td&gt;&lt;td&gt;黃&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;溴瑞香草酚藍&lt;/td&gt;&lt;td&gt;6.0～7.6&lt;/td&gt;&lt;td&gt;黃&lt;/td&gt;&lt;td&gt;藍&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;酚酞&lt;/td&gt;&lt;td&gt;8.2～10.0&lt;/td&gt;&lt;td&gt;無色&lt;/td&gt;&lt;td&gt;紅&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;"
+  },
+  {
+    "id": 15,
+    "original": 21,
+    "stage": 2,
+    "type": "multiple",
+    "skill": "有機與環境化學",
+    "title": "臭氧層與冷媒",
+    "stem": "早期冰箱與冷氣使用氟氯碳化物（CFCs）作為冷媒，後來逐步改用其他冷媒。下列有關臭氧層與冷媒的敘述，哪些正確？（應選 3 項）",
+    "options": [
+      "臭氧（O₃）與氧氣（O₂）互為同位素",
+      "以氫氟碳化物（HFCs，如 R-134a）取代 CFCs 後，冷媒對臭氧層與全球暖化都完全沒有影響",
+      "CFCs 在平流層受紫外線照射，產生氯原子，會連鎖破壞臭氧",
+      "蒙特婁議定書是管制 CFCs 等破壞臭氧層物質的國際公約",
+      "平流層的臭氧可以吸收太陽的紫外線，保護地表生物"
+    ],
+    "answer": "CDE",
+    "explain": "A：臭氧與氧氣是氧元素的不同單質，互為同素異形體，非同位素。B：HFCs 通常不破壞臭氧層，但部分具有很高的全球暖化潛勢。C：CFCs 受紫外線作用產生可催化臭氧分解的氯自由基。D：蒙特婁議定書管制破壞臭氧層物質。E：平流層臭氧可吸收有害紫外線。",
+    "diag": [
+      "同位素是同一元素原子中子數不同；O₂ 與 O₃ 為同素異形體",
+      "不破壞臭氧層不等於沒有溫室效應",
+      "氯自由基可循環催化臭氧分解",
+      "蒙特婁議定書主要因應臭氧層破壞",
+      "臭氧層具有吸收紫外線的功能"
+    ],
+    "figure": ""
+  },
+  {
+    "id": 16,
+    "original": 23,
+    "stage": 2,
+    "type": "multiple",
+    "skill": "化學式與化學計量",
+    "title": "等體積氣體比較",
+    "stem": "在同溫、同壓下，有 1.0 L 的甲烷（CH₄）與 1.0 L 的二氧化碳（CO₂）。下列敘述哪些正確？（應選 3 項）",
+    "options": [
+      "兩者所含的分子數相同",
+      "兩者的質量相同",
+      "兩者的密度相同",
+      "甲烷所含的原子總數比二氧化碳多",
+      "1.0 L 甲烷完全燃燒，需要同溫、同壓下的氧氣 2.0 L"
+    ],
+    "answer": "ADE",
+    "explain": "依亞佛加厥定律，相同溫壓下等體積氣體具有相同莫耳數與分子數。CH₄ 分子量 16，CO₂ 分子量 44，兩者質量、密度不同；每個 CH₄ 有 5 個原子，每個 CO₂ 有 3 個原子。完全燃燒：CH₄＋2O₂→CO₂＋2H₂O，故相同溫壓下 CH₄：O₂ 體積比為 1：2。",
+    "diag": [
+      "同溫同壓等體積氣體分子數相同",
+      "莫耳數相同但莫耳質量不同",
+      "氣體密度在同溫同壓下與莫耳質量成正比",
+      "每個 CH₄ 有 5 個原子，CO₂ 有 3 個",
+      "平衡式係數可作相同溫壓下的氣體體積比"
+    ],
+    "figure": ""
+  },
+  {
+    "id": 17,
+    "original": 26,
+    "stage": 2,
+    "type": "multiple",
+    "skill": "有機與環境化學",
+    "title": "蛋白質與 AlphaFold",
+    "stem": "【題組一背景】\n2024 年諾貝爾化學獎，一半頒給美國學者貝克（D. Baker），表彰他以電腦「設計」出自然界不存在的全新蛋白質；另一半頒給哈薩比斯（D. Hassabis）與瓊珀（J. M. Jumper），表彰他們開發的人工智慧模型 AlphaFold2，能由胺基酸序列預測蛋白質的立體結構。過去科學家主要依靠 X 光繞射等實驗測定蛋白質結構，一個結構往往需要數月甚至數年；AlphaFold 至今已預測超過兩億種蛋白質的結構。\n\n蛋白質由胺基酸聚合而成。胺基酸分子同時含有胺基（−NH₂）與羧基（−COOH），例如甘胺酸 NH₂CH₂COOH、丙胺酸 CH₃CH(NH₂)COOH。一個胺基酸的羧基與另一個胺基酸的胺基縮合，脫去一分子水，形成肽鍵（−CO−NH−）。許多胺基酸依特定順序以肽鍵相連成長鏈，再摺疊成特定的立體結構；蛋白質的功能取決於它的立體結構。\n\n依據題文與所學，下列敘述哪些正確？（應選 3 項）",
+    "options": [
+      "胺基酸分子同時含有胺基與羧基",
+      "蛋白質是由葡萄糖等單醣聚合而成的聚合物",
+      "由甘胺酸與丙胺酸各一分子，可以形成兩種不同的二肽",
+      "雞蛋煮熟後蛋白質失去原有功能，主要是因為肽鍵全部斷裂",
+      "蛋白質的功能與其立體結構密切相關"
+    ],
+    "answer": "ACE",
+    "explain": "A：題文所述胺基酸具有胺基與羧基。B：蛋白質由胺基酸聚合，單醣可形成多醣。C：甘胺酸－丙胺酸與丙胺酸－甘胺酸，胺基酸排列順序不同，為兩種二肽。D：一般煮熟造成蛋白質變性，主要破壞維持立體結構的作用力，不是全部肽鍵斷裂。E：活性部位與立體結構影響蛋白質功能。",
+    "diag": [
+      "辨識胺基酸同時含胺基及羧基",
+      "葡萄糖是多醣的單體，蛋白質由胺基酸組成",
+      "不同 N 端至 C 端順序可形成不同二肽",
+      "蛋白質變性不等於肽鍵完全水解",
+      "蛋白質立體結構與其功能密切相關"
+    ],
+    "figure": ""
+  },
+  {
+    "id": 18,
+    "original": 29,
+    "stage": 2,
+    "type": "multiple",
+    "skill": "實驗操作與分析",
+    "title": "微塑膠密度浮選",
+    "stem": "【題組二背景】\n2025 年 8 月，184 個國家的代表齊聚瑞士日內瓦，進行聯合國「全球塑膠公約」第五輪續會（INC-5.2）的談判，最後仍未能達成協議。主要爭議在於：多數國家主張限制塑膠的生產量，部分產油國則主張只聚焦在廢棄物管理與回收。我國環境部也持續推動一次用產品減量。\n\n塑膠在環境中破碎後，會形成粒徑小於 5 mm 的「微塑膠」。2025 年發表的研究在人體腦組織中檢測到微塑膠，其中以聚乙烯（PE）最多。聚乙烯由乙烯（CH₂＝CH₂）聚合而成，可表示為 (CH₂CH₂)ₙ。\n\n為了調查海灘砂中的微塑膠含量，研究人員利用「密度浮選法」：將砂樣加入飽和食鹽水（密度約 1.20 g/cm³）中攪拌後靜置，密度較小的顆粒會浮到液面，再撈取、以清水沖洗並乾燥後秤重。表 2 為常見塑膠與海砂的密度。\n\n依據表 2，將含有各種塑膠碎片的海灘砂加入飽和食鹽水中攪拌後靜置，下列哪些物質會浮在液面？（應選 3 項）",
+    "options": [
+      "PE",
+      "PET",
+      "PS",
+      "PP",
+      "海砂"
+    ],
+    "answer": "ACD",
+    "explain": "依題設密度浮選模型，物質密度低於食鹽水 1.20 g/cm³ 時會浮起。PE 0.91～0.97、PS 1.04～1.06、PP 0.90～0.91 均低於 1.20；PET 1.38～1.41 與海砂約 2.65 均高於 1.20，會下沉。",
+    "diag": [
+      "PE 的密度範圍全低於食鹽水",
+      "PET 密度高於 1.20，會沉下去",
+      "PS 密度雖略大於純水，仍低於飽和食鹽水",
+      "PP 密度小於食鹽水",
+      "海砂密度遠高於食鹽水"
+    ],
+    "figure": "&lt;img src=\"data:image/jpeg;base64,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\" alt=\"密度浮選示意圖：飽和食鹽水密度約 1.20 g/cm³，低密度塑膠浮起，較高密度塑膠及海砂沉底\" style=\"display:block;width:min(100%,270px);height:auto;margin:0 auto 10px\"&gt;&lt;div class=\"tablewrap\"&gt;&lt;table aria-label=\"常見塑膠與海砂密度\"&gt;&lt;caption&gt;表 2　物質密度（g/cm³）&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;物質&lt;/th&gt;&lt;th&gt;PE&lt;/th&gt;&lt;th&gt;PP&lt;/th&gt;&lt;th&gt;PS&lt;/th&gt;&lt;th&gt;PET&lt;/th&gt;&lt;th&gt;PVC&lt;/th&gt;&lt;th&gt;海砂&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;th&gt;密度&lt;/th&gt;&lt;td&gt;0.91–0.97&lt;/td&gt;&lt;td&gt;0.90–0.91&lt;/td&gt;&lt;td&gt;1.04–1.06&lt;/td&gt;&lt;td&gt;1.38–1.41&lt;/td&gt;&lt;td&gt;1.30–1.45&lt;/td&gt;&lt;td&gt;約 2.65&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;"
+  },
+  {
+    "id": 19,
+    "original": 33,
+    "stage": 2,
+    "type": "multiple",
+    "skill": "原子結構與化學鍵",
+    "title": "半導體與晶圓材料",
+    "stem": "【題組三背景】\n2025 年第四季，台積電宣布 2 奈米製程進入量產，採用奈米片（nanosheet）電晶體結構。晶片的原料矽，來自地殼中含量豐富的石英砂（主成分 SiO₂）：先在高溫下以焦炭還原得到粗矽，再經多道純化程序，製成純度達 99.9999999% 以上的單晶矽晶圓。\n\n製程中，矽晶圓表面常會生成一層 SiO₂，需要以氫氟酸（HF 的水溶液）蝕刻去除，其反應可簡化為：\nSiO₂(s) ＋ 4HF(aq) → SiF₄(g) ＋ 2H₂O(l)\n\n每道步驟之間，晶圓都要以「超純水」清洗。超純水幾乎不含離子與其他雜質，在 25 ℃ 時電阻率可達 18.2 MΩ·cm；一般自來水的電阻率則只有數千 Ω·cm。另外，製程名稱中的「2 奈米」主要是技術世代的代號，並不等於晶片上某一結構的實際尺寸。（例如「半導體的導電性會隨溫度升高而增大」）\n\n依據題文與所學，下列有關矽與二氧化矽的敘述，哪些正確？（應選 3 項）",
+    "options": [
+      "半導體矽的導電性會隨溫度升高而降低",
+      "矽在週期表中屬於類金屬",
+      "SiO₂ 是由 SiO₂ 分子構成的分子化合物",
+      "矽晶體中，原子之間以共價鍵連結成立體網狀結構",
+      "矽與碳同屬第 14 族，都有 4 個價電子"
+    ],
+    "answer": "BDE",
+    "explain": "A：依題文及本徵半導體的高中模型，升溫使載子增加、導電性增大。B：矽屬類金屬。C：石英中的 SiO₂ 為共價網狀固體，式子表示 Si 與 O 的原子比例，並非獨立分子。D：單晶矽中原子藉共價鍵形成三維網狀結構。E：矽與碳皆第 14 族，價電子數皆為 4。",
+    "diag": [
+      "勿將金屬導電性隨升溫降低的趨勢套到本徵半導體",
+      "矽是類金屬，具有半導體性質",
+      "石英的式子表示原子比例，不表示獨立分子",
+      "單晶矽是共價網狀結構",
+      "第 14 族主族元素具 4 個價電子"
+    ],
+    "figure": ""
+  },
+  {
+    "id": 20,
+    "original": 38,
+    "stage": 3,
+    "type": "multiple",
+    "skill": "酸鹼與氧化還原",
+    "title": "太空艙二氧化碳移除",
+    "stem": "【題組四背景】\n2026 年 4 月 1 日，美國航太總署（NASA）的「阿提米絲二號」（Artemis II）任務從甘迺迪太空中心升空，載運 4 名太空人進行繞月飛行。這是自 1972 年阿波羅 17 號以來，人類首次飛離地球低軌道。發射所用的「太空發射系統」（SLS）火箭核心級，以液態氫與液態氧為推進劑；任務原訂 2 月發射，但在加注燃料的演練中發生氫氣洩漏，因而延後。\n\n在密閉的太空艙中，太空人呼出的 CO₂ 必須持續移除。阿波羅時代以氫氧化鋰（LiOH）吸收 CO₂：\n2LiOH(s) ＋ CO₂(g) → Li₂CO₃(s) ＋ H₂O(l)\n\n現今的獵戶座（Orion）太空船則改用可重複使用的胺類吸附系統：吸附 CO₂ 後，只要暴露在太空的真空（極低壓）中，CO₂ 便會脫附釋出。國際太空站則以電解水的方式產生氧氣。一般估計，每名太空人每天約呼出 1.0 kg 的 CO₂、消耗 0.84 kg 的 O₂。\n\n依據題文與所學，下列敘述哪些正確？（應選 3 項）",
+    "options": [
+      "LiOH 吸收 CO₂ 的反應中，Li 失去電子而被氧化",
+      "CO₂ 是酸性氧化物，LiOH 吸收 CO₂ 是酸性氧化物與鹼生成鹽和水的反應",
+      "吸收相同質量的 CO₂ 時，所需 LiOH 的質量比 NaOH 少，因此太空任務選用 LiOH",
+      "產物 Li₂CO₃ 是由 Li₂CO₃ 分子構成的分子化合物",
+      "胺類吸附系統可藉由降低壓力使 CO₂ 脫附，因此能重複使用"
+    ],
+    "answer": "BCE",
+    "explain": "A：Li 在 LiOH 與 Li₂CO₃ 中均為 +1，碳亦維持 +4，非氧化還原。B：酸性氧化物 CO₂ 與鹼反應生成鹽與水。C：吸收 1 mol CO₂ 時需 2 mol LiOH（約 47.8 g）或按相同碳酸鹽反應計算需 2 mol NaOH（約 80.0 g）；LiOH 理論用量質量更小，有利減重。D：Li₂CO₃ 為 Li⁺ 與 CO₃²⁻ 組成的離子化合物。E：題文的胺類系統可藉低壓促進脫附再生。",
+    "diag": [
+      "Li 反應前後均為 +1，非氧化還原",
+      "酸性氧化物與鹼反應生成鹽和水",
+      "比較相同莫耳數 CO₂ 所需的吸收劑質量",
+      "離子化合物以式單位表示，不是獨立分子",
+      "低 CO₂ 分壓有利於脫附，吸附材料可再生"
+    ],
+    "figure": ""
+  }
+];
+
+// ==================================================
+// 共用測驗引擎
+// 未來新增題庫，不必修改以下程式
+// ==================================================
+
+const $=id=&gt;document.getElementById(id);
+const LETTERS=['A','B','C','D','E'];
+const N=QUESTIONS.length;
+const MAX=N*5;
+const SKEY='universal_quiz_'+CONFIG.QUIZ_SHEET;
+
+const sleep=ms=&gt;new Promise(r=&gt;setTimeout(r,ms));
+const pct=(raw,max=MAX)=&gt;Math.round(raw/max*1000)/10;
+
+const esc=x=&gt;String(x??'').replace(/[&amp;&lt;&gt;"']/g,c=&gt;({
+'&amp;':'&amp;amp;',
+'&lt;':'&amp;lt;',
+'&gt;':'&amp;gt;',
+'"':'&amp;quot;',
+"'":'&amp;#39;'
+}[c]));
+
+const id=()=&gt;crypto.randomUUID?
+crypto.randomUUID():
+Array.from(
+crypto.getRandomValues(new Uint8Array(24)),
+b=&gt;b.toString(16).padStart(2,'0')
+).join('');
+
+const setText=(i,t)=&gt;$(i).textContent=t;
+const html=(i,t)=&gt;$(i).innerHTML=t;
+const show=(i,v)=&gt;$(i).classList.toggle('hidden',!v);
+const stageName=q=&gt;CONFIG.STAGES[q.stage-1]||'綜合練習';
+
+let token='';
+let attempts=[];
+let latest=[];
+let activeDetail=null;
+let started=false;
+let authEpoch=0;
+let refreshEpoch=0;
+
+let state={
+index:0,
+answers:{},
+id:id(),
+submitted:false,
+confirmed:false,
+snapshot:null,
+uploading:false
+};
+
+function validBackend(){
+return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(CONFIG.GAS_URL);
+}
+
+// Fetch transport (validated by the connection test).
+async function requestJSON(url,options={}){
+ const controller=new AbortController();
+ const timer=setTimeout(()=&gt;controller.abort(),25000);
+ try{
+  const response=await fetch(url,{
+   credentials:'omit',
+   redirect:'follow',
+   ...options,
+   signal:controller.signal
+  });
+  const raw=await response.text();
+  if(!response.ok)throw Error('HTTP '+response.status);
+  let data;
+  try{data=JSON.parse(raw);}
+  catch{throw Error('後台未回傳 JSON，請檢查部署權限。');}
+  if(!data||typeof data!=='object')throw Error('後台回傳格式不正確。');
+  return data;
+ }catch(e){
+  if(e.name==='AbortError')throw Error('連線逾時');
+  if(e instanceof TypeError)throw Error('Fetch 連線失敗');
+  throw e;
+ }finally{clearTimeout(timer);}
+}
+
+async function post(payload){
+ if(!validBackend())throw Error('尚未設定共用 GAS_URL；仍可離線計分及下載錯題。');
+ const r=await requestJSON(CONFIG.GAS_URL,{
+  method:'POST',
+  body:new URLSearchParams({payload:JSON.stringify(payload)})
+ });
+ if(!r.ok)throw Error(r.error||'後台拒絕請求');
+ return r;
+}
+
+async function api(action,params={},retries=2){
+ if(!validBackend())throw Error('尚未設定共用 GAS_URL。');
+ const u=new URL(CONFIG.GAS_URL);
+ Object.entries({action,quiz:CONFIG.QUIZ_SHEET,...params})
+  .forEach(([k,v])=&gt;u.searchParams.set(k,String(v)));
+ for(let attempt=0;attempt&lt;Math.max(1,retries);attempt++){
+  try{return await requestJSON(u.toString());}
+  catch(e){
+   if(attempt+1&gt;=Math.max(1,retries))throw e;
+   await sleep(500);
+  }
+ }
+}
+
+function assertBank(){
+
+if(!N||N&gt;200)
+throw Error('題庫必須為1至200題。');
+
+QUESTIONS.forEach((q,i)=&gt;{
+if(
+q.id!==i+1||!Number.isInteger(q.original)||
+!['single','multiple'].includes(q.type)||
+q.options?.length!==5||
+q.diag?.length!==5||
+!q.skill||
+!q.title||
+!q.stem||
+!q.explain||
+!/^[A-E]+$/.test(q.answer)||
+new Set(q.answer).size!==q.answer.length||
+(q.type==='single'?q.answer.length!==1:q.answer.length&lt;2)
+)
+throw Error('題庫第'+(i+1)+'題格式不正確');
+});
+
+}
+
+function who(){
+return {
+className:$('className').value.trim(),
+seat:$('seat').value.trim(),
+name:$('studentName').value.trim()
+};
+}
+
+function selected(a,q){
+const v=a?.[q.id];
+
+return Array.isArray(v)?
+[...new Set(v.filter(x=&gt;LETTERS.includes(x)))].sort():
+[];
+}
+
+function points(q,ans){
+
+if(!ans.length)return 0;
+
+const wrong=LETTERS.filter(l=&gt;
+ans.includes(l)!==q.answer.includes(l)
+).length;
+
+return wrong===0?5:
+q.type==='single'?0:
+wrong===1?3:
+wrong===2?1:0;
+
+}
+
+function grade(answers){
+
+const details=QUESTIONS.map(q=&gt;{
+const chosen=selected(answers,q);
+
+return {
+q,
+chosen,
+raw:points(q,chosen)
+};
+});
+
+const raw=details.reduce((s,d)=&gt;s+d.raw,0);
+const full=details.filter(d=&gt;d.raw===5).length;
+const partial=details.filter(d=&gt;d.raw&gt;0&amp;&amp;d.raw&lt;5).length;
+
+return {
+details,
+raw,
+score:pct(raw),
+full,
+partial,
+zero:N-full-partial
+};
+
+}
+
+// ==================================================
+// 個人化能力診斷
+// ==================================================
+
+function diagnose(g){
+
+const skills={};
+const stages={};
+const errors=[];
+
+for(const d of g.details){
+
+const q=d.q;
+
+for(const [o,k] of [
+[skills,q.skill],
+[stages,stageName(q)]
+]){
+
+const a=o[k]||(o[k]={raw:0,max:0,ids:[]});
+
+a.raw+=d.raw;
+a.max+=5;
+
+if(d.raw&lt;5)a.ids.push(q.id);
+}
+
+if(d.raw===5)continue;
+
+if(!d.chosen.length){
+errors.push({
+id:q.id,
+text:'未作答：'+q.title
+});
+continue;
+}
+
+LETTERS.forEach((l,i)=&gt;{
+
+if(
+d.chosen.includes(l)!==q.answer.includes(l)&amp;&amp;
+(q.type!=='single'||d.chosen.includes(l))
+){
+
+errors.push({
+id:q.id,
+text:
+(d.chosen.includes(l)?'錯選 ':'漏選 ')+
+l+'：'+q.diag[i]
+});
+
+}
+
+});
+
+}
+
+const ranked=Object.entries(skills).sort(
+(a,b)=&gt;a[1].raw/a[1].max-b[1].raw/b[1].max
+);
+
+const weak=ranked.filter(
+([,v])=&gt;v.raw/v.max&lt;.8
+).slice(0,3);
+
+const strong=ranked.filter(
+([,v])=&gt;v.raw/v.max&gt;=.8
+).map(([k])=&gt;k);
+
+const level=
+g.score&gt;=90?'精熟':
+g.score&gt;=80?'良好':
+g.score&gt;=70?'基礎穩定':
+g.score&gt;=60?'部分掌握':
+'基礎待加強';
+
+const comment=
+'本次表現：'+level+'（'+g.score+'分）。'+
+(strong.length?
+'掌握較佳：'+strong.join('、')+'。':
+'本次尚無領域達80%。')+
+(weak.length?
+'優先補強：'+weak.map(([k])=&gt;k).join('、')+'。':
+'各領域均達80%，可挑戰進階題。')+
+' 此為本次作答診斷，不代表固定能力。';
+
+return {
+skills,
+stages,
+weak,
+errors,
+comment
+};
+
+}
+
+function diagnosisHTML(g){
+
+const d=diagnose(g);
+
+const bars=o=&gt;Object.entries(o).map(
+([k,v])=&gt;
+'&lt;div class="skill"&gt;&lt;span&gt;'+
+esc(k)+'：'+pct(v.raw,v.max)+'%（'+
+v.raw+'/'+v.max+' 原始點）&lt;/span&gt;'+
+'&lt;div class="track"&gt;&lt;div style="width:'+
+pct(v.raw,v.max)+'%"&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;'
+).join('');
+
+return '&lt;h3&gt;難度階段分析&lt;/h3&gt;'+
+bars(d.stages)+
+'&lt;h3&gt;能力領域分析&lt;/h3&gt;'+
+bars(d.skills)+
+'&lt;div class="notice"&gt;'+esc(d.comment)+'&lt;/div&gt;'+
+'&lt;h3&gt;複習優先順序&lt;/h3&gt;'+
+(d.weak.map(([k,v],i)=&gt;
+'&lt;p&gt;'+(i+1)+'. '+esc(k)+'：第 '+
+v.ids.join('、')+' 題&lt;/p&gt;'
+).join('')||'&lt;p&gt;無需優先補強領域。&lt;/p&gt;')+
+'&lt;h3&gt;錯選／漏選提示&lt;/h3&gt;'+
+(d.errors.map(e=&gt;
+'&lt;p&gt;第 '+e.id+' 題｜'+esc(e.text)+'&lt;/p&gt;'
+).join('')||'&lt;p&gt;本次無錯題。&lt;/p&gt;');
+
+}
+
+function saveLocal(){
+
+try{
+localStorage.setItem(SKEY,JSON.stringify({
+...state,
+uploading:false,
+identity:who()
+}));
+}catch(e){}
+
+}
+
+function restore(){
+
+try{
+
+const o=JSON.parse(localStorage.getItem(SKEY)||'null');
+
+if(!o)return;
+
+state={
+...state,
+...o,
+uploading:false,
+index:Math.max(0,Math.min(N-1,Number(o.index)||0))
+};
+
+if(!state.snapshot)state.submitted=false;
+
+for(const [k,i] of [
+['className','className'],
+['seat','seat'],
+['name','studentName']
+]){
+
+$(i).value=o.identity?.[k]||'';
+
+}
+
+}catch(e){}
+
+}
+
+function lockIdentity(lock){
+
+['className','seat','studentName'].forEach(
+i=&gt;$(i).disabled=lock
+);
+
+}
+
+function mode(m){
+
+show('roles',m==='roles');
+show('modebar',m!=='roles');
+show('studentApp',m==='student');
+show('loginPanel',m==='login');
+show('teacherApp',m==='teacher');
+
+setText('modeLabel',
+m==='student'?'學生測驗':
+m==='teacher'?'教師分析':
+'教師登入'
+);
+
+window.scrollTo(0,0);
+
+}
+
+function nav(){
+
+const answers=state.submitted?
+state.snapshot.answers:
+state.answers;
+
+const count=QUESTIONS.filter(
+q=&gt;selected(answers,q).length
+).length;
+
+setText('progressText',count+' / '+N);
+
+$('progressFill').style.width=count/N*100+'%';
+$('nav').replaceChildren();
+
+QUESTIONS.forEach((q,i)=&gt;{
+
+const b=document.createElement('button');
+
+b.textContent=q.id;
+
+b.className='num'+
+(state.submitted?
+(points(q,selected(answers,q))===5?' full':' bad'):
+(selected(answers,q).length?' done':'')+
+(i===state.index?' active':''));
+
+b.onclick=()=&gt;{
+
+if(state.submitted){
+
+const d=$('review-'+q.id);
+d.open=true;
+d.scrollIntoView({block:'start'});
+
+}else{
+
+state.index=i;
+saveLocal();
+renderQuestion();
+
+}
+
+};
+
+$('nav').append(b);
+
+});
+
+}
+
+function renderQuestion(){
+
+show('quizPanel',true);
+show('resultPanel',false);
+
+const q=QUESTIONS[state.index];
+
+setText('stage',stageName(q));
+setText('skill',q.skill);
+
+setText('qtype',
+q.type==='single'?'單選題':'多選題（應選 '+q.answer.length+' 項）'
+);
+
+setText('qtitle','第 '+q.id+' 題（原卷第 '+q.original+' 題）｜'+q.title);
+setText('stem',q.stem);
+
+html('figure',q.figure||'');
+
+$('options').replaceChildren();
+
+q.options.forEach((v,i)=&gt;{
+
+const l=LETTERS[i];
+const chosen=selected(state.answers,q);
+
+const lab=document.createElement('label');
+const r=document.createElement('input');
+const sp=document.createElement('span');
+
+lab.className='option'+
+(chosen.includes(l)?' checked':'');
+
+r.type=q.type==='single'?'radio':'checkbox';
+r.name='q'+q.id;
+r.checked=chosen.includes(l);
+
+r.onchange=()=&gt;{
+
+// 每次勾選或取消勾選時，重新取得最新作答狀態。
+const current=selected(state.answers,q);
+
+state.answers[q.id]=
+q.type==='single'?[l]:
+r.checked?[...new Set([...current,l])].sort():
+current.filter(x=&gt;x!==l);
+
+saveLocal();
+
+lab.classList.toggle('checked',r.checked);
+
+if(q.type==='single')
+$('options').querySelectorAll('.option').forEach(
+x=&gt;x.classList.toggle(
+'checked',
+x.querySelector('input').checked
+));
+
+nav();
+
+};
+
+sp.textContent='('+l+') '+v;
+
+lab.append(r,sp);
+$('options').append(lab);
+
+});
+
+$('prev').disabled=state.index===0;
+$('next').disabled=state.index===N-1;
+
+nav();
+
+}
+
+function metricHTML(values){
+
+return values.map(
+([k,v])=&gt;'&lt;div class="metric"&gt;&lt;strong&gt;'+
+esc(v)+'&lt;/strong&gt;'+esc(k)+'&lt;/div&gt;'
+).join('');
+
+}
+
+// ==================================================
+// 題目解析及學生錯選顏色
+// ==================================================
+
+function detailHTML(q,chosen=null,people=[]){
+
+const known=chosen!==null;
+const v=known?points(q,chosen):null;
+
+let s='&lt;p class="small"&gt;'+
+esc(stageName(q))+'｜'+
+esc(q.skill)+'｜原卷第 '+q.original+' 題&lt;/p&gt;'+
+'&lt;p class="stem"&gt;'+esc(q.stem)+'&lt;/p&gt;'+
+(q.figure?
+'&lt;div class="embeddedFigure"&gt;'+q.figure+'&lt;/div&gt;':
+'');
+
+if(known){
+
+s+='&lt;p class="'+
+(v===5?'correct':'wrong')+
+'"&gt;學生作答：'+
+esc(chosen.join('、')||'未作答')+
+'｜本題原始點數 '+v+'/5&lt;/p&gt;';
+
+}
+
+q.options.forEach((o,i)=&gt;{
+
+const l=LETTERS[i];
+const correct=q.answer.includes(l);
+const picked=known&amp;&amp;chosen.includes(l);
+const count=people.filter(
+p=&gt;selected(p.answers,q).includes(l)
+).length;
+
+s+='&lt;div class="qdOption '+
+(correct?'isCorrect':picked?'isWrong':'')+
+'"&gt;('+l+') '+esc(o);
+
+if(correct){
+
+s+='&lt;br&gt;&lt;span class="qdTag '+
+(known&amp;&amp;!picked?'missing':'')+'"&gt;'+
+(known?
+(picked?'學生選對':'漏選正解'):
+'正確選項')+
+'&lt;/span&gt;';
+
+}
+
+if(picked&amp;&amp;!correct){
+
+s+='&lt;br&gt;&lt;span class="qdTag red"&gt;學生誤選&lt;/span&gt;';
+
+}
+
+if(people.length){
+
+s+='&lt;br&gt;&lt;small&gt;選取比例：'+
+Math.round(count/people.length*100)+
+'%（'+count+'/'+people.length+'）&lt;/small&gt;';
+
+}
+
+s+='&lt;/div&gt;';
+
+});
+
+s+='&lt;p class="correct"&gt;正確答案：'+
+q.answer.split('').join('、')+
+'&lt;/p&gt;&lt;div class="explain"&gt;解析：'+
+esc(q.explain)+'&lt;/div&gt;';
+
+if(known&amp;&amp;v&lt;5){
+
+s+='&lt;div class="small"&gt;'+
+(chosen.length?
+
+LETTERS.map((l,i)=&gt;
+chosen.includes(l)!==q.answer.includes(l)&amp;&amp;
+(q.type!=='single'||chosen.includes(l))?
+
+'&lt;p&gt;'+esc(
+(chosen.includes(l)?'錯選 ':'漏選 ')+
+l+'：'+q.diag[i]
+)+'&lt;/p&gt;':''
+).join(''):
+
+'&lt;p&gt;未作答，先複習基本觀念。&lt;/p&gt;')+
+'&lt;/div&gt;';
+
+}
+
+return s;
+
+}
+
+function renderResults(status){
+
+const p=state.snapshot;
+const g=grade(p.answers);
+
+show('quizPanel',false);
+show('resultPanel',true);
+lockIdentity(true);
+
+if(status!==undefined){
+
+setText('saveStatus',status);
+
+$('saveStatus').className=
+'notice'+(state.confirmed?'':' warn');
+
+}
+
+setText('studentLabel',
+p.className+' 班 '+p.seat+' 號 '+p.name
+);
+
+setText('totalScore',g.score+' / 100 分');
+
+html('studentMetrics',
+metricHTML([
+['完全正確',g.full],
+['部分給分',g.partial],
+['零分／未答',g.zero]
+])
+);
+
+html('diagnosis',diagnosisHTML(g));
+
+html('reviews',
+
+g.details.map(d=&gt;
+
+'&lt;details class="detail" id="review-'+d.q.id+'"&gt;'+
+'&lt;summary class="'+
+(d.raw===5?'correct':'wrong')+
+'"&gt;第 '+d.q.id+' 題（原 '+d.q.original+'）｜'+
+esc(d.q.title)+'｜'+
+d.raw+'/5 原始點&lt;/summary&gt;'+
+detailHTML(d.q,d.chosen)+'&lt;/details&gt;'
+
+).join('')
+
+);
+
+show('retry',!state.confirmed);
+
+nav();
+
+}
+
+async function upload(){
+
+if(state.uploading||state.confirmed||!state.snapshot)
+return;
+
+state.uploading=true;
+$('retry').disabled=true;
+
+renderResults('正在上傳並確認成績……');
+
+try{
+
+await post(state.snapshot);
+
+let ok=false;
+
+for(let i=0;i&lt;7;i++){
+
+await sleep(i===0?1100:1300);
+
+try{
+
+const r=await api('status',{id:state.id},1);
+
+if(r.ok&amp;&amp;r.recorded){
+ok=true;
+break;
+}
+
+if(r.ok===false)throw Error(r.error);
+
+}catch(e){
+if(i===6)throw e;
+}
+
+}
+
+state.confirmed=ok;
+
+saveLocal();
+
+renderResults(ok?
+'成績已確認寫入 Google 試算表。':
+'已完成本機計分，尚未確認寫入；請稍後重送。'
+);
+
+}catch(e){
+
+renderResults('上傳未確認：'+e.message);
+
+}finally{
+
+state.uploading=false;
+$('retry').disabled=false;
+
+}
+
+}
+
+function submit(){
+
+if(state.submitted)return;
+
+const p=who();
+
+if(!p.className||!p.seat||!p.name){
+
+setText('studentNotice','請先填寫班級、座號及姓名。');
+
+$('studentNotice').className='notice error';
+
+return;
+
+}
+
+const missing=QUESTIONS.filter(
+q=&gt;!selected(state.answers,q).length
+).map(q=&gt;q.id);
+
+if(!confirm(missing.length?
+'尚有第 '+missing.join('、')+
+' 題未作答，將以0分計算。確定交卷？':
+'確定交卷並記錄成績？'
+))return;
+
+const a=Object.fromEntries(
+QUESTIONS.map(q=&gt;[q.id,selected(state.answers,q)])
+);
+
+state.snapshot={
+action:'submit',
+quiz:CONFIG.QUIZ_SHEET,
+id:state.id,
+...p,
+answers:a,
+clientScore:grade(a).score
+};
+
+state.submitted=true;
+state.confirmed=false;
+
+saveLocal();
+upload();
+
+}
+
+function restart(){
+
+if(state.uploading||
+!confirm('確定重新作答？將建立新答卷。'))
+return;
+
+state={
+index:0,
+answers:{},
+id:id(),
+submitted:false,
+confirmed:false,
+snapshot:null,
+uploading:false
+};
+
+lockIdentity(false);
+
+$('studentNotice').className='notice';
+
+setText('studentNotice',
+'每題原始點數5分，最後換算為百分制。'
+);
+
+saveLocal();
+renderQuestion();
+
+}
+
+// ==================================================
+// CSV 匯出
+// ==================================================
+
+function csv(rows,name){
+
+const v='\ufeff'+rows.map(
+r=&gt;r.map(x=&gt;
+'"'+String(x??'')
+.replace(/^[=+@\-\t\r]/,m=&gt;"'"+m)
+.replace(/"/g,'""')+'"'
+).join(',')
+).join('\r\n');
+
+const u=URL.createObjectURL(
+new Blob([v],{
+type:'text/csv;charset=utf-8'
+})
+);
+
+const a=document.createElement('a');
+a.href=u;
+a.download=name;
+a.click();
+
+setTimeout(()=&gt;URL.revokeObjectURL(u),1000);
+
+}
+
+function wrongRows(people,qFilter='',scoreFilter=''){
+
+return people.flatMap(p=&gt;
+
+p.g.details.filter(d=&gt;
+
+d.raw&lt;5&amp;&amp;
+(!qFilter||String(d.q.id)===qFilter)&amp;&amp;
+(!scoreFilter||
+(scoreFilter==='zero'?d.raw===0:d.raw&gt;0))
+
+).map(d=&gt;({p,d}))
+
+);
+
+}
+
+function downloadWrong(rows,name){
+
+csv([
+
+['班級','座號','姓名','新題號','原卷題號','主題','學生作答','正解','原始點數','解析','錯誤提示'],
+
+...rows.map(({p,d})=&gt;[
+
+p.className,
+p.seat,
+p.name,
+d.q.id,
+d.q.original,
+d.q.skill,
+d.chosen.join(''),
+d.q.answer,
+d.raw,
+d.q.explain,
+
+d.chosen.length?
+
+LETTERS.map((l,i)=&gt;
+
+d.chosen.includes(l)!==d.q.answer.includes(l)&amp;&amp;
+(d.q.type!=='single'||d.chosen.includes(l))?
+
+d.q.diag[i]:''
+).filter(Boolean).join('；'):
+
+'未作答'
+
+])
+
+],name);
+
+}
+
+// ==================================================
+// 教師登入
+// ==================================================
+
+async function login(){
+
+const pw=$('password').value;
+
+if(!pw){
+
+show('loginMsg',true);
+setText('loginMsg','請輸入教師密碼。');
+return;
+
+}
+
+$('password').value='';
+$('loginBtn').disabled=true;
+
+show('loginMsg',true);
+
+setText('loginMsg','正在驗證教師身分……');
+
+const loginId=id();
+const epoch=++authEpoch;
+
+try{
+
+await post({
+action:'teacherLogin',
+loginId,
+password:pw
+});
+
+let result=null;
+
+for(let i=0;i&lt;12;i++){
+
+await sleep(1200);
+
+if(epoch!==authEpoch)return;
+
+const r=await api('loginStatus',{id:loginId},1);
+
+if(r.found||!r.ok){
+result=r;
+break;
+}
+
+}
+
+if(!result?.ok||!result.token)
+throw Error(result?.error||'未取得登入結果，請重試。');
+
+if(epoch!==authEpoch)return;
+
+token=result.token;
+
+mode('teacher');
+
+await refresh();
+
+}catch(e){
+
+if(epoch===authEpoch)
+setText('loginMsg','登入失敗：'+e.message);
+
+}finally{
+
+$('loginBtn').disabled=false;
+
+}
+
+}
+
+function logout(){
+
+authEpoch++;
+refreshEpoch++;
+
+if(token){
+
+try{
+
+post({
+action:'teacherLogout',
+token
+}).catch(e=&gt;console.warn('登出通知失敗',e));
+
+}catch(e){}
+
+}
+
+token='';
+attempts=[];
+latest=[];
+activeDetail=null;
+
+[
+'teacherMetrics',
+'chart',
+'questionTable',
+'studentTable',
+'teacherDiagnosis',
+'misconceptions',
+'wrongList'
+].forEach(i=&gt;html(i,''));
+
+show('teacherContent',false);
+
+mode('roles');
+
+}
+
+// ==================================================
+// 教師統計：每位學生最新一份答卷
+// ==================================================
+
+function studentKey(p){
+
+const seat=String(p.seat).trim();
+
+return JSON.stringify([
+String(p.className).trim(),
+/^\d+$/.test(seat)?String(Number(seat)):seat
+]);
+
+}
+
+function options(i,values,all){
+
+const old=$(i).value;
+
+$(i).replaceChildren();
+
+if(all!==undefined){
+
+const o=new Option(all,'');
+
+$(i).add(o);
+
+}
+
+values.forEach(v=&gt;
+$(i).add(new Option(v[1],v[0]))
+);
+
+if([...$(i).options].some(x=&gt;x.value===old))
+$(i).value=old;
+
+}
+
+function populate(){
+
+const classes=[...new Set(
+latest.map(p=&gt;p.className)
+)].sort(
+(a,b)=&gt;a.localeCompare(b,'zh-Hant',{numeric:true})
+);
+
+options('classFilter',
+classes.map(c=&gt;[c,c]),'全部班級');
+
+options('scopeClass',
+classes.map(c=&gt;[c,c]));
+
+options('qfilter',
+QUESTIONS.map(q=&gt;[
+q.id,'第 '+q.id+' 題（原 '+q.original+'） '+q.title
+]),'全部題目');
+
+populateStudents();
+
+}
+
+function populateStudents(){
+
+const cls=$('scopeClass').value;
+
+options('scopeStudent',
+
+latest.filter(p=&gt;p.className===cls)
+
+.sort((a,b)=&gt;String(a.seat).localeCompare(
+String(b.seat),'zh-Hant',{numeric:true}
+))
+
+.map(p=&gt;[
+studentKey(p),
+p.className+' 班 '+p.seat+' 號 '+p.name
+])
+
+);
+
+drawChart();
+
+}
+
+function scopePeople(){
+
+let p=latest;
+
+const s=$('scope').value;
+
+if(s!=='all')
+
+p=p.filter(x=&gt;
+x.className===$('scopeClass').value
+);
+
+if(s==='student')
+
+p=p.filter(x=&gt;
+studentKey(x)===$('scopeStudent').value
+);
+
+return p;
+
+}
+
+// ==================================================
+// 各題答對率長條圖
+// ==================================================
+
+function drawChart(){
+
+show('scopeClassWrap',$('scope').value!=='all');
+show('scopeStudentWrap',$('scope').value==='student');
+
+const people=scopePeople();
+const single=$('scope').value==='student';
+
+activeDetail=null;
+
+setText('chartSummary',
+
+'統計 '+people.length+
+' 位學生的最新答卷｜每題原始點數5分才算完全答對｜點題號展開'
+
+);
+
+$('chart').replaceChildren();
+
+if(!people.length){
+
+setText('chart','此範圍目前沒有答卷。');
+return;
+
+}
+
+QUESTIONS.forEach((q,i)=&gt;{
+
+const n=people.filter(
+p=&gt;p.g.details[i].raw===5
+).length;
+
+const r=n/people.length*100;
+
+const row=document.createElement('div');
+
+row.className='chartRow';
+
+row.innerHTML=
+
+'&lt;div class="chartLabel"&gt;'+
+'&lt;button class="qButton"&gt;第 '+q.id+' 題&lt;/button&gt;'+
+'&lt;small&gt;'+esc(q.title)+'（原 '+q.original+'）&lt;/small&gt;&lt;/div&gt;'+
+
+'&lt;div class="track"&gt;'+
+'&lt;div style="width:'+r+'%"&gt;&lt;/div&gt;&lt;/div&gt;'+
+
+'&lt;div class="chartValue"&gt;'+
+(single?(n?'答對':'未全對'):Math.round(r)+'%')+
+'&lt;/div&gt;';
+
+const button=row.querySelector('button');
+
+button.onclick=()=&gt;{
+
+if(activeDetail===q.id){
+
+closeDetail();
+return;
+
+}
+
+closeDetail();
+
+activeDetail=q.id;
+
+button.classList.add('open');
+
+const d=document.createElement('div');
+
+d.className='questionDetail';
+
+d.innerHTML=
+
+'&lt;div class="qdTop"&gt;'+
+'&lt;h3&gt;第 '+q.id+' 題｜'+esc(q.title)+'&lt;/h3&gt;'+
+'&lt;button class="qdClose" aria-label="收合"&gt;×&lt;/button&gt;'+
+'&lt;/div&gt;'+
+
+detailHTML(
+q,
+single&amp;&amp;people.length===1?
+selected(people[0].answers,q):null,
+people
+);
+
+d.querySelector('button').onclick=closeDetail;
+
+row.append(d);
+
+};
+
+$('chart').append(row);
+
+});
+
+}
+
+function closeDetail(){
+
+$('chart').querySelector('.questionDetail')?.remove();
+
+$('chart').querySelector('.qButton.open')
+?.classList.remove('open');
+
+activeDetail=null;
+
+}
+
+// ==================================================
+// 教師篩選
+// ==================================================
+
+function filters(){
+
+return {
+
+cls:$('classFilter').value,
+
+search:$('search').value.trim().toLowerCase(),
+
+qid:$('qfilter').value,
+
+score:$('scoreFilter').value
+
+};
+
+}
+
+function filterPerson(p,f){
+
+return (!f.cls||p.className===f.cls)&amp;&amp;
+
+(!f.search||
+
+[p.name,p.seat].some(
+x=&gt;String(x).toLowerCase().includes(f.search)
+)
+
+);
+
+}
+
+function filteredLatest(){
+
+const f=filters();
+
+return latest.filter(
+p=&gt;filterPerson(p,f)
+);
+
+}
+
+function table(headers,rows){
+
+return '&lt;table&gt;&lt;thead&gt;&lt;tr&gt;'+
+
+headers.map(v=&gt;'&lt;th&gt;'+esc(v)+'&lt;/th&gt;').join('')+
+
+'&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;'+
+
+rows.map(r=&gt;
+
+'&lt;tr&gt;'+
+
+r.map(v=&gt;'&lt;td&gt;'+esc(v)+'&lt;/td&gt;').join('')+
+
+'&lt;/tr&gt;'
+
+).join('')+
+
+'&lt;/tbody&gt;&lt;/table&gt;';
+
+}
+
+function renderTeacher(){
+
+const f=filters();
+
+const people=filteredLatest();
+
+const filteredAttempts=attempts.filter(
+
+p=&gt;filterPerson(p,f)&amp;&amp;
+
+(!f.qid||
+
+p.g.details.some(d=&gt;
+
+String(d.q.id)===f.qid&amp;&amp;d.raw&lt;5&amp;&amp;
+
+(!f.score||
+
+(f.score==='zero'?d.raw===0:d.raw&gt;0))
+
+)
+
+)
+
+);
+
+const wr=wrongRows(people,f.qid,f.score);
+
+const avg=latest.length?
+
+Math.round(
+
+latest.reduce((s,p)=&gt;s+p.g.score,0)
+
+/latest.length*10
+
+)/10:0;
+
+html('teacherMetrics',metricHTML([
+
+['交卷人次',attempts.length],
+
+['最新答卷人數',latest.length],
+
+['最新平均分數',latest.length?avg:'—']
+
+]));
+
+const qs=QUESTIONS.filter(
+q=&gt;!f.qid||String(q.id)===f.qid
+);
+
+html('questionTable',
+
+table([
+
+'題號',
+'原卷題號',
+'考查內容',
+'概念',
+'有效答卷',
+'未全對',
+'部分得分',
+'未全對率'
+
+],
+
+qs.map(q=&gt;{
+
+const d=people.map(
+p=&gt;p.g.details[q.id-1]
+);
+
+const bad=d.filter(x=&gt;x.raw&lt;5).length;
+
+return [
+
+q.id,
+q.original,
+q.title,
+q.skill,
+d.length,
+bad,
+
+d.filter(x=&gt;x.raw&gt;0&amp;&amp;x.raw&lt;5).length,
+
+d.length?Math.round(bad/d.length*100)+'%':'—'
+
+];
+
+})
+
+));
+
+const tally={};
+
+people.forEach(p=&gt;
+
+diagnose(p.g).errors.filter(e=&gt;
+
+(!f.qid||String(e.id)===f.qid)&amp;&amp;
+
+(!f.score||
+
+(f.score==='zero'?
+
+p.g.details[e.id-1].raw===0:
+
+p.g.details[e.id-1].raw&gt;0
+
+))
+
+).forEach(e=&gt;{
+
+const k='第 '+e.id+' 題｜'+e.text;
+
+tally[k]=(tally[k]||0)+1;
+
+})
+
+);
+
+html('misconceptions',
+
+Object.entries(tally)
+
+.sort((a,b)=&gt;b[1]-a[1])
+
+.map(([k,n])=&gt;'&lt;p&gt;'+esc(k)+'｜'+n+' 人&lt;/p&gt;')
+
+.join('')||
+
+'&lt;p&gt;目前無符合條件的錯誤。&lt;/p&gt;'
+
+);
+
+html('studentTable',
+
+table([
+
+'時間',
+
+'班級',
+
+'座號',
+
+'姓名',
+
+'總分',
+
+'完全正確',
+
+'部分給分',
+
+'錯題號'
+
+],
+
+filteredAttempts.slice().reverse().map(p=&gt;[
+
+p.time,
+
+p.className,
+
+p.seat,
+
+p.name,
+
+p.g.score+'/100',
+
+p.g.full,
+
+p.g.partial,
+
+p.g.details.filter(
+d=&gt;d.raw&lt;5
+).map(d=&gt;d.q.id).join('、')||'無'
+
+])
+
+));
+
+html('teacherDiagnosis',
+
+people.map(p=&gt;
+
+'&lt;details class="detail"&gt;&lt;summary&gt;'+
+
+esc(p.className+' 班 '+p.seat+' 號 '+p.name)+
+
+'｜'+p.g.score+' 分&lt;/summary&gt;'+
+
+diagnosisHTML(p.g)+
+
+'&lt;/details&gt;'
+
+).join('')||
+
+'&lt;p&gt;目前無答卷。&lt;/p&gt;'
+
+);
+
+setText('wrongCount','符合條件 '+wr.length+' 筆');
+
+html('wrongList',
+
+wr.map(({p,d})=&gt;
+
+'&lt;details class="detail"&gt;&lt;summary&gt;'+
+
+esc(p.className+' 班 '+p.seat+' 號 '+p.name)+
+
+'｜第 '+d.q.id+' 題 '+esc(d.q.title)+
+
+'｜'+d.raw+'/5&lt;/summary&gt;'+
+
+detailHTML(d.q,d.chosen)+
+
+'&lt;/details&gt;'
+
+).join('')||
+
+'&lt;p&gt;目前沒有符合條件的錯題。&lt;/p&gt;'
+
+);
+
+}
+
+async function refresh(){
+
+if(!token)return;
+
+const current=token;
+const epoch=++refreshEpoch;
+
+show('teacherStatus',true);
+
+setText('teacherStatus','正在讀取指定分頁的答卷……');
+
+try{
+
+const r=await api('teacherData',{token:current});
+
+if(epoch!==refreshEpoch||token!==current)return;
+
+if(!r.ok)throw Error(r.error||'讀取失敗');
+
+attempts=(r.attempts||[]).map(p=&gt;({
+...p,
+g:grade(p.answers)
+}));
+
+const m=new Map();
+
+attempts.forEach(p=&gt;
+m.set(studentKey(p),p)
+);
+
+latest=[...m.values()];
+
+populate();
+
+renderTeacher();
+
+show('teacherStatus',false);
+
+show('teacherContent',true);
+
+}catch(e){
+
+if(epoch!==refreshEpoch||token!==current)return;
+
+setText('teacherStatus','讀取失敗：'+e.message);
+
+if(/過期|授權/.test(e.message)){
+
+logout();
+
+mode('login');
+
+show('loginMsg',true);
+
+setText('loginMsg','教師登入已過期，請重新登入。');
+
+}
+
+}
+
+}
+
+function tab(t){
+
+['Questions','Students','Wrong'].forEach(
+k=&gt;$('tab'+k).classList.toggle('active',k===t)
+);
+
+show('questionSection',t==='Questions');
+show('studentSection',t==='Students');
+show('wrongSection',t==='Wrong');
+
+}
+
+// ==================================================
+// 按鈕事件
+// ==================================================
+
+$('studentRole').onclick=()=&gt;{
+
+if(!started){
+
+restore();
+
+started=true;
+
+if(state.submitted){
+
+renderResults(
+
+state.confirmed?
+
+'這份答卷已確認儲存。':
+
+'這份答卷尚未確認上傳。'
+
+);
+
+}else{
+
+renderQuestion();
+
+}
+
+}
+
+mode('student');
+
+};
+
+$('teacherRole').onclick=()=&gt;{
+
+if(token){
+
+mode('teacher');
+refresh();
+
+}else{
+
+mode('login');
+show('loginMsg',false);
+
+}
+
+};
+
+$('back').onclick=()=&gt;{
+
+if(token){
+
+logout();
+
+}else{
+
+authEpoch++;
+mode('roles');
+
+}
+
+};
+
+$('logout').onclick=logout;
+$('loginBtn').onclick=login;
+
+$('password').onkeydown=e=&gt;{
+
+if(e.key==='Enter')login();
+
+};
+
+$('prev').onclick=()=&gt;{
+
+if(state.index&gt;0){
+
+state.index--;
+saveLocal();
+renderQuestion();
+
+}
+
+};
+
+$('next').onclick=()=&gt;{
+
+if(state.index&lt;N-1){
+
+state.index++;
+saveLocal();
+renderQuestion();
+
+}
+
+};
+
+$('clear').onclick=()=&gt;{
+
+delete state.answers[QUESTIONS[state.index].id];
+
+saveLocal();
+renderQuestion();
+
+};
+
+$('submit').onclick=submit;
+$('retry').onclick=upload;
+$('restart').onclick=restart;
+$('print').onclick=()=&gt;window.print();
+
+$('download').onclick=()=&gt;downloadWrong(
+
+wrongRows([{
+...state.snapshot,
+g:grade(state.snapshot.answers)
+}]),
+
+CONFIG.QUIZ_SHEET+'_個人錯題.csv'
+
+);
+
+['className','seat','studentName'].forEach(
+i=&gt;$(i).oninput=saveLocal
+);
+
+$('refresh').onclick=refresh;
+
+$('scope').onchange=drawChart;
+
+$('scopeClass').onchange=populateStudents;
+
+$('scopeStudent').onchange=drawChart;
+
+['classFilter','qfilter','scoreFilter'].forEach(
+i=&gt;$(i).onchange=renderTeacher
+);
+
+$('search').oninput=renderTeacher;
+
+['Questions','Students','Wrong'].forEach(
+k=&gt;$('tab'+k).onclick=()=&gt;tab(k)
+);
+
+$('exportWrong').onclick=()=&gt;{
+
+const f=filters();
+
+downloadWrong(
+
+wrongRows(
+filteredLatest(),
+f.qid,
+f.score
+),
+
+CONFIG.QUIZ_SHEET+'_教師錯題.csv'
+
+);
+
+};
+
+$('exportDiagnosis').onclick=()=&gt;csv([
+
+['班級','座號','姓名','分數','診斷評語','補強提示'],
+
+...filteredLatest().map(p=&gt;{
+
+const d=diagnose(p.g);
+
+return [
+
+p.className,
+
+p.seat,
+
+p.name,
+
+p.g.score,
+
+d.comment,
+
+d.errors.map(e=&gt;
+
+'第'+e.id+'題 '+e.text
+
+).join('；')
+
+];
+
+})
+
+],CONFIG.QUIZ_SHEET+'_診斷.csv');
+
+$('exportScores').onclick=()=&gt;csv([
+
+['時間','班級','座號','姓名','百分制','完全正確','部分給分'],
+
+...attempts.filter(
+p=&gt;filterPerson(p,filters())
+).map(p=&gt;[
+
+p.time,
+p.className,
+p.seat,
+p.name,
+p.g.score,
+p.g.full,
+p.g.partial
+
+])
+
+],CONFIG.QUIZ_SHEET+'_成績.csv');
+
+document.addEventListener('keydown',e=&gt;{
+
+if(e.key==='Escape')closeDetail();
+
+});
+
+document.addEventListener('click',e=&gt;{
+
+if(activeDetail!==null&amp;&amp;
+
+!e.target.closest('.questionDetail,.qButton'))
+
+closeDetail();
+
+});
+
+// ==================================================
+// 啟動系統
+// ==================================================
+
+try{
+
+assertBank();
+
+document.title=CONFIG.TITLE;
+
+setText('pageTitle',CONFIG.TITLE);
+
+setText('pageSubtitle',
+
+N+' 題診斷｜單選10題・多選10題｜滿分100分'
+
+);
+
+setText('studentRoleText',
+
+'開始 '+N+' 題化學測驗'
+
+);
+
+setText('chartHeading',
+
+'第 1～'+N+' 題完全答對率'
+
+);
+
+setText('footer',
+
+CONFIG.TITLE+'｜學生診斷與教師分析系統'
+
+);
+
+mode('roles');
+
+}catch(e){
+
+document.querySelector('main').textContent=
+
+'題庫設定錯誤：'+e.message;
+
+}
+
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+
+</textarea><p class="hint">若瀏覽器不允許剪貼簿操作，請使用全選後的系統複製功能。此頁所含程式碼與交付的 index.html 完全相同。</p></section></main><script>
+const source=document.getElementById('source'),status=document.getElementById('status');
+function selectAll(){source.focus();source.select();source.setSelectionRange(0,source.value.length);}
+document.getElementById('copy').onclick=async()=>{
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(source.value);status.textContent='已複製完整程式碼。';return;}}catch(e){}
+ selectAll();
+ try{if(document.execCommand('copy')){status.textContent='已複製完整程式碼。';return;}}catch(e){}
+ status.textContent='程式碼已全選，請使用手機或電腦的複製功能。';
+};
+document.getElementById('select').onclick=()=>{selectAll();status.textContent='程式碼已全選。';};
+document.getElementById('download').onclick=()=>{
+ const u=URL.createObjectURL(new Blob([source.value],{type:'text/html;charset=utf-8'}));
+ const a=document.createElement('a');a.href=u;a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
+ status.textContent='已提出下載 index.html 的要求。';
+};
+</script></body></html>
