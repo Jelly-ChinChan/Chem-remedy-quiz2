@@ -336,7 +336,7 @@ const CONFIG={
 };
 
 // ==================================================
-// 20 題完整題庫（第 2 回；原始題號保留）
+// 20 題完整題庫（第 2 回）
 // ==================================================
 
 const QUESTIONS=[
@@ -1309,7 +1309,7 @@ setText('qtype',
 q.type==='single'?'單選題':'多選題（應選 '+q.answer.length+' 項）'
 );
 
-setText('qtitle','第 '+q.id+' 題（原卷第 '+q.original+' 題）｜'+q.title);
+setText('qtitle','第 '+q.id+' 題｜'+q.title);
 setText('stem',q.stem);
 
 html('figure',q.figure||'');
@@ -1391,7 +1391,7 @@ const v=known?points(q,chosen):null;
 
 let s='<p class="small">'+
 esc(stageName(q))+'｜'+
-esc(q.skill)+'｜原卷第 '+q.original+' 題</p>'+
+esc(q.skill)+'</p>'+
 '<p class="stem">'+esc(q.stem)+'</p>'+
 (q.figure?
 '<div class="embeddedFigure">'+q.figure+'</div>':
@@ -1519,7 +1519,7 @@ g.details.map(d=>
 '<details class="detail" id="review-'+d.q.id+'">'+
 '<summary class="'+
 (d.raw===5?'correct':'wrong')+
-'">第 '+d.q.id+' 題（原 '+d.q.original+'）｜'+
+'">第 '+d.q.id+' 題｜'+
 esc(d.q.title)+'｜'+
 d.raw+'/5 原始點</summary>'+
 detailHTML(d.q,d.chosen)+'</details>'
@@ -1719,7 +1719,7 @@ function downloadWrong(rows,name){
 
 csv([
 
-['班級','座號','姓名','新題號','原卷題號','主題','學生作答','正解','原始點數','解析','錯誤提示'],
+['班級','座號','姓名','題號','主題','學生作答','正解','原始點數','解析','錯誤提示'],
 
 ...rows.map(({p,d})=>[
 
@@ -1727,7 +1727,6 @@ p.className,
 p.seat,
 p.name,
 d.q.id,
-d.q.original,
 d.q.skill,
 d.chosen.join(''),
 d.q.answer,
@@ -1920,7 +1919,7 @@ classes.map(c=>[c,c]));
 
 options('qfilter',
 QUESTIONS.map(q=>[
-q.id,'第 '+q.id+' 題（原 '+q.original+'） '+q.title
+q.id,'第 '+q.id+' 題 '+q.title
 ]),'全部題目');
 
 populateStudents();
@@ -2018,7 +2017,7 @@ row.innerHTML=
 
 '<div class="chartLabel">'+
 '<button class="qButton">第 '+q.id+' 題</button>'+
-'<small>'+esc(q.title)+'（原 '+q.original+'）</small></div>'+
+'<small>'+esc(q.title)+'</small></div>'+
 
 '<div class="track">'+
 '<div style="width:'+r+'%"></div></div>'+
@@ -2208,7 +2207,6 @@ html('questionTable',
 table([
 
 '題號',
-'原卷題號',
 '考查內容',
 '概念',
 '有效答卷',
@@ -2229,7 +2227,6 @@ const bad=d.filter(x=>x.raw<5).length;
 return [
 
 q.id,
-q.original,
 q.title,
 q.skill,
 d.length,
